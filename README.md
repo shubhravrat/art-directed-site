@@ -5,10 +5,19 @@ A Claude Code skill that builds websites which look designed with intent and can
 Give it an industry plus one line. A panel of ten creative-director archetypes pitches concepts sourced from the subject's own world, critiques each other blind, votes by instant runoff, and the winner is written into a `DESIGN.md` before a line of code exists. The build is then gated by a 48-rule slop linter, axe and contrast checks, and a blind screenshot review by the same panel. Real scores are reported, never rounded up.
 
 <p align="center">
+  <img src="docs/images/tech-1440.png" alt="Vellum One: a dark product page, a 3D render of over-ear headphones lit like a studio shot, the name set at display scale" width="100%">
+</p>
+<p align="center"><sub>"consumer hardware: wireless over-ear headphones, one product, pre-orders not open". Concept: the object, taken apart in your hands. A Three.js scene scrubbed by GSAP ScrollTrigger: the headphones turn, come apart into labelled parts, change colourway and reassemble as you scroll. Single HTML file, lint clean, checks pass. Example product, specifications illustrative.</sub></p>
+<p align="center">
+  <img src="docs/images/tech-scene-50.png" alt="Mid-scroll: the headphones exploded into ear cup, cushion, driver and headband with hairline labels" width="49%">
+  <img src="docs/images/tech-scene-75.png" alt="Later scroll: the second colourway tweened onto the materials" width="49%">
+</p>
+
+<p align="center">
   <img src="docs/images/e01-1440.png" alt="Bologna trattoria site at 1440px: OGGI set in a didone, a live clock sentence, a 24-hour kitchen day row" width="49%">
   <img src="docs/images/e02-1440.png" alt="Berlin izakaya site at 1440px: a navy sidebar and a twelve-line reservation ledger in two riso inks" width="49%">
 </p>
-<p align="center"><sub>Two restaurants, same category, same unattended run. Left: "family trattoria in Bologna, same kitchen since 1978, no delivery" became the kitchen clock. Right: "new izakaya in Berlin Kreuzberg, twelve seats, counter only" became the reservation ledger. <code>similarity.mjs</code> verdict: distinct.</sub></p>
+<p align="center"><sub>The first two runs, same category, unattended, no assets: a kitchen clock and a reservation ledger. Honest and distinct (<code>similarity.mjs</code>: distinct) but they read as documents. That run is why the skill now has a contemporary register rule, a scan test and an <code>--austere</code> flag for the constraints that produced them.</sub></p>
 
 ## Why
 

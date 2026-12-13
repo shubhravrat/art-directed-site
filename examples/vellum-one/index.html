@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vellum One, over-ear headphones by Vellum Audio</title>
+<meta name="description" content="Vellum One: wireless over-ear headphones from a small audio studio. Forged aluminium, 40 mm drivers, two colourways. Pre-orders have not opened yet.">
+<meta property="og:title" content="Vellum One, over-ear headphones by Vellum Audio">
+<meta property="og:description" content="Wireless over-ear headphones from a small audio studio. Forged aluminium, 40 mm drivers, two colourways. Pre-orders have not opened yet.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0c11">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0c11'/%3E%3Cpath d='M14 40V34a18 18 0 0 1 36 0v6' fill='none' stroke='%23edeef1' stroke-width='5' stroke-linecap='round'/%3E%3Crect x='9' y='36' width='12' height='18' rx='3' fill='%23dc905b'/%3E%3Crect x='43' y='36' width='12' height='18' rx='3' fill='%23dc905b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root {
+  --surface: #0a0c11;
+  --surface-2: #17191f;
+  --border: #2d2e2f;
+  --text: #edeef1;
+  --muted: #959596;
+  --primary: #dc905b;
+  --primary-hover: #c87e49;
+  --on-primary: #0f0a07;
+
+  --font: "Geist", "Helvetica Neue", Arial, sans-serif;
+  --step--1: 0.75rem;
+  --step-0: 1rem;
+  --step-1: clamp(1.266rem, 1.241rem + 0.102vw, 1.333rem);
+  --step-2: clamp(1.603rem, 1.538rem + 0.266vw, 1.777rem);
+  --step-3: clamp(2.029rem, 1.903rem + 0.517vw, 2.369rem);
+  --step-4: clamp(2.569rem, 2.35rem + 0.897vw, 3.158rem);
+  --step-5: clamp(3.252rem, 2.896rem + 1.458vw, 4.209rem);
+  --step-6: clamp(4.117rem, 3.563rem + 2.274vw, 5.61rem);
+  --leading-tight: 1.1;
+  --leading-body: 1.5;
+  --measure: 65ch;
+
+  --space-1: clamp(0.25rem, 0.2143rem + 0.1905vw, 0.375rem);
+  --space-2: clamp(0.5rem, 0.4286rem + 0.381vw, 0.75rem);
+  --space-3: clamp(1rem, 0.8571rem + 0.7619vw, 1.5rem);
+  --space-4: clamp(1.5rem, 1.2857rem + 1.1429vw, 2.25rem);
+  --space-5: clamp(2.5rem, 2.0714rem + 2.1905vw, 4rem);
+  --space-6: clamp(4rem, 3.1429rem + 4.5714vw, 7rem);
+  --gutter: clamp(1.25rem, 4vw, 4.5rem);
+
+  --radius-0: 0;
+  --radius-1: 6px;
+  --radius-pill: 999px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--surface); color: var(--text); font-family: var(--font); font-size: 100%; -webkit-text-size-adjust: 100%; scroll-behavior: auto; }
+body { margin: 0; line-height: var(--leading-body); font-weight: 400; text-rendering: optimizeLegibility; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, .claim, .colour-name { font-weight: 500; letter-spacing: -0.03em; line-height: var(--leading-tight); text-wrap: balance; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: var(--radius-1); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.skip { position: absolute; left: var(--gutter); top: -100px; z-index: 20; padding: 0 var(--space-3); min-height: 48px; display: inline-flex; align-items: center; background: var(--text); color: var(--surface); border-radius: var(--radius-pill); text-decoration: none; font-weight: 500; }
+.skip:focus-visible { top: var(--space-2); }
+
+/* top bar */
+.bar { position: absolute; inset: 0 0 auto 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--gutter); }
+.bar a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-2); text-decoration: none; font-size: var(--step-0); }
+.wordmark { font-weight: 500; letter-spacing: -0.01em; margin-left: calc(-1 * var(--space-2)); }
+.bar nav { display: flex; gap: var(--space-2); margin-right: calc(-1 * var(--space-2)); }
+.bar nav a:hover { text-decoration: underline; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-4); background: var(--primary); color: var(--on-primary); border-radius: var(--radius-pill); text-decoration: none; font-weight: 500; font-size: var(--step-0); white-space: nowrap; }
+.btn:hover { background: var(--primary-hover); }
+
+/* stage: the sticky scene behind every section */
+main { position: relative; }
+.stage { position: sticky; top: 0; height: 100svh; z-index: 0; overflow: hidden; }
+.stage canvas { display: block; width: 100%; height: 100%; }
+.flow { position: relative; z-index: 1; margin-top: -100svh; }
+html:not(.js) .stage, html.nogl .stage { display: none; }
+html:not(.js) .flow, html.nogl .flow { margin-top: 0; }
+html.static .stage { position: absolute; top: 0; left: 0; right: 0; }
+
+/* fallback silhouette (JS off or no WebGL) */
+.fallback { display: none; position: absolute; inset: 0; z-index: 0; align-items: start; justify-content: center; padding-top: 14svh; pointer-events: none; }
+.fallback svg { width: min(78vw, 60svh); height: auto; }
+html:not(.js) .fallback, html.nogl .fallback { display: flex; }
+html:not(.js) .hero, html.nogl .hero { position: relative; }
+
+section { padding-left: var(--gutter); padding-right: var(--gutter); }
+
+/* 1 hero */
+.hero { min-height: 100svh; display: grid; align-content: end; padding-bottom: var(--space-5); }
+.hero h1 { font-size: clamp(3.6rem, 1.5rem + 11vw, 9.5rem); letter-spacing: -0.045em; line-height: 0.92; }
+.hero .deck { max-width: 36ch; font-size: var(--step-1); color: var(--text); margin-top: var(--space-3); }
+.hero .deck span { color: var(--muted); }
+.hero .btn { margin-top: var(--space-4); justify-self: start; }
+
+/* 2 turn */
+.turn { height: 190svh; }
+.stick { position: sticky; top: 0; height: 100svh; display: grid; align-content: end; padding-bottom: var(--space-5); }
+.claims { position: relative; max-width: 40rem; }
+.claim { font-size: var(--step-5); max-width: 14ch; }
+.claim + .claim { margin-top: var(--space-4); }
+.claim span { display: block; color: var(--muted); font-size: var(--step-1); font-weight: 400; letter-spacing: 0; margin-top: var(--space-2); text-wrap: pretty; }
+html.motion .claim + .claim { position: absolute; inset: 0 0 auto 0; margin-top: 0; opacity: 0; }
+
+/* 3 exploded */
+.explode { height: 210svh; }
+.explode .stick { align-content: start; padding-top: var(--space-6); }
+.explode h2 { font-size: var(--step-4); max-width: 14ch; }
+.tags { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: var(--space-3); max-width: 40ch; }
+.tag { position: relative; font-size: var(--step-0); color: var(--text); }
+.tag b { font-weight: 500; display: block; }
+.tag span { color: var(--muted); }
+.leads { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; display: none; }
+.leads line { stroke: var(--muted); stroke-width: 1; }
+.leads circle { fill: var(--primary); }
+html.motion .leads { display: block; }
+html.motion .tag { opacity: 0; }
+html.motion .tags { position: absolute; left: var(--gutter); right: var(--gutter); bottom: var(--space-5); margin: 0; max-width: none; display: block; }
+html.motion .tag { position: absolute; left: 0; max-width: 27ch; }
+html.motion .tag:nth-child(1) { bottom: 13rem; }
+html.motion .tag:nth-child(2) { bottom: 6.5rem; }
+html.motion .tag:nth-child(3) { bottom: 0; }
+
+/* 4 colourway */
+.colour { height: 180svh; }
+.colour .stick { align-content: end; }
+.colour-label { color: var(--muted); font-size: var(--step-0); margin-bottom: var(--space-2); }
+.colours { position: relative; }
+.colour-name { font-size: clamp(3.8rem, 1rem + 13vw, 11rem); letter-spacing: -0.05em; line-height: 0.95; }
+.colour-name span { display: block; font-size: var(--step-1); font-weight: 400; letter-spacing: 0; color: var(--muted); margin-top: var(--space-2); }
+.colour-name + .colour-name { margin-top: var(--space-4); }
+html.motion .colour-name + .colour-name { position: absolute; inset: 0 0 auto 0; margin-top: 0; opacity: 0; }
+
+/* 5 specs */
+.specs { background: var(--surface); padding-top: var(--space-6); padding-bottom: var(--space-6); border-top: 1px solid var(--border); }
+.specs h2 { font-size: var(--step-4); }
+.specs table { width: 100%; max-width: 64rem; border-collapse: collapse; margin-top: var(--space-5); font-variant-numeric: tabular-nums; }
+.specs caption { text-align: left; color: var(--muted); padding-bottom: var(--space-3); font-size: var(--step-0); }
+.specs th, .specs td { text-align: left; vertical-align: top; padding: var(--space-3) 0; border-top: 1px solid var(--border); font-size: var(--step-0); line-height: var(--leading-body); }
+.specs th { font-weight: 400; color: var(--muted); width: 34%; padding-right: var(--space-3); }
+.specs tr:last-child th, .specs tr:last-child td { border-bottom: 1px solid var(--border); }
+
+/* 6 final */
+.final { min-height: 100svh; display: grid; align-content: end; padding-bottom: var(--space-6); }
+.final h2 { font-size: var(--step-5); max-width: 16ch; }
+.final p { max-width: 38ch; font-size: var(--step-1); color: var(--muted); margin-top: var(--space-3); }
+.final .btn { margin-top: var(--space-4); justify-self: start; }
+
+footer { position: relative; z-index: 1; background: var(--surface); border-top: 1px solid var(--border); padding: var(--space-4) var(--gutter) var(--space-5); display: grid; gap: var(--space-2); font-size: var(--step-0); color: var(--muted); }
+footer p { max-width: var(--measure); }
+footer a { display: inline-flex; align-items: center; min-height: 48px; }
+footer .line { color: var(--primary); }
+
+@media (min-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "title title" "deck cta"; align-items: end; column-gap: var(--space-5); }
+  .hero h1 { grid-area: title; }
+  .hero .deck { grid-area: deck; margin-top: var(--space-4); }
+  .hero .btn { grid-area: cta; justify-self: end; margin-top: 0; }
+  .stick { align-content: center; padding-bottom: 0; }
+  .claims { max-width: 44rem; }
+  .claim { max-width: 16ch; }
+  .explode .stick { padding-top: var(--space-6); align-content: start; }
+  html.motion .tags { left: auto; right: var(--gutter); bottom: auto; top: 0; height: 100%; width: 19rem; }
+  html.motion .tag { left: 0; max-width: none; bottom: auto; }
+  html.motion .tag:nth-child(1) { top: 24%; }
+  html.motion .tag:nth-child(2) { top: 50%; }
+  html.motion .tag:nth-child(3) { top: 72%; }
+  .colour .stick { align-content: center; }
+  .final { align-content: center; }
+  footer { grid-template-columns: 1fr auto; align-items: center; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .bar nav a { transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out); }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="wordmark" href="#main">Vellum Audio</a>
+  <nav aria-label="Page">
+    <a href="#specs">Specifications</a>
+    <a href="mailto:notify@example.com?subject=Vellum%20One%20pre-orders">Notify me</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="stage">
+    <canvas id="scene" aria-hidden="true"></canvas>
+  </div>
+
+  <div class="flow">
+    <section class="hero" aria-labelledby="title">
+      <div class="fallback" aria-hidden="true">
+        <svg viewBox="0 0 400 360" focusable="false">
+          <path d="M72 236 V196 A128 128 0 0 1 328 196 V236" fill="none" stroke="#3d4149" stroke-width="22" stroke-linecap="round"/>
+          <path d="M72 236 V196 A128 128 0 0 1 328 196 V236" fill="none" stroke="#565b64" stroke-width="4" stroke-linecap="round" transform="translate(-3 -6)"/>
+          <rect x="34" y="214" width="76" height="118" rx="30" fill="#434850"/>
+          <rect x="290" y="214" width="76" height="118" rx="30" fill="#434850"/>
+          <rect x="44" y="224" width="56" height="98" rx="24" fill="#2a2c33"/>
+          <rect x="300" y="224" width="56" height="98" rx="24" fill="#2a2c33"/>
+          <ellipse cx="200" cy="344" rx="150" ry="7" fill="#101318"/>
+        </svg>
+      </div>
+      <p class="sr-only">A pair of over-ear headphones in graphite grey. A single forged aluminium headband arcs over to two round ear cups with a bevelled rim and fabric cushions. As the page scrolls the headphones turn, separate into headband, driver and cushion, change to a sand colourway, and come back together.</p>
+      <h1 id="title">Vellum One</h1>
+      <p class="deck">Wireless over-ear headphones from a four-person studio. <span>Shipping first in Graphite. Pre-orders have not opened.</span></p>
+      <a class="btn" href="mailto:notify@example.com?subject=Vellum%20One%20pre-orders">Notify me when pre-orders open</a>
+    </section>
+
+    <section class="turn" aria-label="Sound and battery">
+      <div class="stick">
+        <div class="claims">
+          <h2 class="claim">Two 40&nbsp;mm drivers, voiced flat. <span>You hear the mix the engineer heard, with nothing added underneath.</span></h2>
+          <h2 class="claim">32 hours from one charge. <span>Ten minutes on the cable gives you another three hours.</span></h2>
+        </div>
+      </div>
+    </section>
+
+    <section class="explode" aria-labelledby="explode-title">
+      <div class="stick">
+        <h2 id="explode-title">Taken apart, every piece earns its place.</h2>
+        <ul class="tags">
+          <li class="tag" data-anchor="headband"><b>Headband</b> <span>One piece of forged aluminium, wrapped in knit, with no visible screws.</span></li>
+          <li class="tag" data-anchor="driver"><b>Driver</b> <span>40 mm dynamic unit with a paper and carbon cone, matched in pairs.</span></li>
+          <li class="tag" data-anchor="cushion"><b>Cushion</b> <span>Memory foam under a woven cover. Twists off, so it can be replaced.</span></li>
+        </ul>
+        <svg class="leads" aria-hidden="true" focusable="false">
+          <line data-lead="headband" x1="0" y1="0" x2="0" y2="0"/><circle data-dot="headband" cx="0" cy="0" r="3"/>
+          <line data-lead="driver" x1="0" y1="0" x2="0" y2="0"/><circle data-dot="driver" cx="0" cy="0" r="3"/>
+          <line data-lead="cushion" x1="0" y1="0" x2="0" y2="0"/><circle data-dot="cushion" cx="0" cy="0" r="3"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="colour" aria-labelledby="colour-title">
+      <div class="stick">
+        <p class="colour-label" id="colour-title">Two colourways</p>
+        <div class="colours">
+          <h2 class="colour-name">Graphite <span>The first colourway. Anodised aluminium and charcoal knit.</span></h2>
+          <h2 class="colour-name">Sand <span>The second colourway, arriving after the first production run.</span></h2>
+        </div>
+      </div>
+    </section>
+
+    <section class="specs" id="specs" aria-labelledby="specs-title">
+      <h2 id="specs-title">Specifications</h2>
+      <table>
+        <caption>Target figures for the design study, not measurements of a shipping unit.</caption>
+        <tbody>
+          <tr><th scope="row">Driver</th><td>40 mm dynamic, paper and carbon cone</td></tr>
+          <tr><th scope="row">Frequency response</th><td>12 Hz to 38 kHz</td></tr>
+          <tr><th scope="row">Impedance</th><td>32 ohm</td></tr>
+          <tr><th scope="row">Battery</th><td>32 h playback, 10 min charge for 3 h</td></tr>
+          <tr><th scope="row">Connections</th><td>Bluetooth 5.4, USB-C audio and charging, 3.5 mm</td></tr>
+          <tr><th scope="row">Noise control</th><td>Adaptive, two levels, plus transparency</td></tr>
+          <tr><th scope="row">Weight</th><td>312 g</td></tr>
+          <tr><th scope="row">Materials</th><td>Forged aluminium, knit, memory foam, woven cushion covers</td></tr>
+          <tr><th scope="row">In the box</th><td>Headphones, fabric case, USB-C cable, 3.5 mm cable</td></tr>
+          <tr><th scope="row">Colourways</th><td>Graphite at launch, Sand after the first production run</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="final" aria-labelledby="final-title">
+      <h2 id="final-title">Back together, and ready when you are.</h2>
+      <p>Pre-orders have not opened. Send an empty email and we reply once, on the day they do, and never otherwise.</p>
+      <a class="btn" href="mailto:notify@example.com?subject=Vellum%20One%20pre-orders">Notify me when pre-orders open</a>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <p>Vellum Audio. <span class="line">Example product for a design study. Name, specifications, colours and availability are illustrative.</span> No cookies, no analytics, nothing is collected on this page.</p>
+  <a href="mailto:notify@example.com">notify@example.com</a>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const html = document.documentElement;
+const canvas = document.getElementById('scene');
+const motionOK = matchMedia('(prefers-reduced-motion: no-preference)').matches;
+const hasGSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
+
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  if (!renderer.getContext()) throw new Error('no context');
+} catch (err) {
+  html.classList.add('nogl');
+  renderer = null;
+}
+
+if (renderer) {
+  const scrub = motionOK && hasGSAP;
+  html.classList.add(scrub ? 'motion' : 'static');
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setClearColor(0x000000, 0);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.VSMShadowMap;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
+  const lookAt = new THREE.Vector3(0, 0.15, 0);
+
+  // environment: neutral room, low intensity, so the metal has something to reflect
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.55;
+  pmrem.dispose();
+
+  // three-point studio lighting
+  const key = new THREE.DirectionalLight(0xfff1e4, 2.8);
+  key.position.set(-3.2, 4.2, 4.5);
+  key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024);
+  key.shadow.camera.near = 1;
+  key.shadow.camera.far = 20;
+  key.shadow.camera.left = -3.2; key.shadow.camera.right = 3.2;
+  key.shadow.camera.top = 3.2; key.shadow.camera.bottom = -3.2;
+  key.shadow.radius = 9;
+  key.shadow.blurSamples = 16;
+  key.shadow.bias = -0.0006;
+  const fill = new THREE.DirectionalLight(0xdfe7ff, 0.9);
+  fill.position.set(4.5, 0.8, 3.0);
+  const rim = new THREE.DirectionalLight(0xffffff, 3.6);
+  rim.position.set(2.5, 3.5, -4.5);
+  scene.add(key, fill, rim, new THREE.AmbientLight(0xbfc6d6, 0.12));
+
+  // colourways
+  const COLOUR = {
+    graphite: { metal: new THREE.Color(0x4b4f58), fabric: new THREE.Color(0x2a2c33), trim: new THREE.Color(0x9a9ea8) },
+    sand: { metal: new THREE.Color(0xbcab8f), fabric: new THREE.Color(0xd9cdb6), trim: new THREE.Color(0xe6dcc8) },
+  };
+  const metal = new THREE.MeshPhysicalMaterial({ color: COLOUR.graphite.metal.clone(), metalness: 0.92, roughness: 0.42, clearcoat: 0.25, clearcoatRoughness: 0.55, envMapIntensity: 1.0, side: THREE.DoubleSide });
+  const trim = new THREE.MeshPhysicalMaterial({ color: COLOUR.graphite.trim.clone(), metalness: 1.0, roughness: 0.22, envMapIntensity: 1.2 });
+  const fabric = new THREE.MeshPhysicalMaterial({ color: COLOUR.graphite.fabric.clone(), metalness: 0, roughness: 0.95, sheen: 0.6, sheenRoughness: 0.75, sheenColor: new THREE.Color(0x6c6f78), envMapIntensity: 0.5 });
+  const dark = new THREE.MeshPhysicalMaterial({ color: 0x14161b, metalness: 0.55, roughness: 0.5, envMapIntensity: 0.6 });
+
+  // rig: everything the timeline moves
+  const rig = new THREE.Group();
+  scene.add(rig);
+
+  // headband: tube along an elliptical arc, plus a knit pad on the crown and two yokes
+  const bandCY = -0.2, bandRX = 1.08, bandRY = 1.2;
+  const arcPts = [];
+  for (let i = 0; i <= 40; i++) {
+    const a = THREE.MathUtils.degToRad(150 - (120 * i) / 40);
+    arcPts.push(new THREE.Vector3(bandRX * Math.cos(a), bandCY + bandRY * Math.sin(a), 0));
+  }
+  const band = new THREE.Group();
+  const bandTube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(arcPts), 96, 0.07, 24, false), metal);
+  const padPts = [];
+  for (let i = 0; i <= 20; i++) {
+    const a = THREE.MathUtils.degToRad(122 - (64 * i) / 20);
+    padPts.push(new THREE.Vector3((bandRX + 0.01) * Math.cos(a), bandCY + (bandRY + 0.015) * Math.sin(a), 0));
+  }
+  const pad = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(padPts), 48, 0.085, 24, false), fabric);
+  band.add(bandTube, pad);
+  for (const s of [-1, 1]) {
+    const yoke = new THREE.Mesh(new THREE.CapsuleGeometry(0.036, 0.5, 8, 24), metal);
+    yoke.position.set(s * 0.985, 0.17, 0);
+    yoke.rotation.z = s * 0.1;
+    const hinge = new THREE.Mesh(new THREE.SphereGeometry(0.065, 32, 24), trim);
+    hinge.position.set(s * 0.94, 0.4, 0);
+    band.add(yoke, hinge);
+  }
+  const bandAnchor = new THREE.Object3D();
+  bandAnchor.position.set(0.15, bandCY + bandRY + 0.07, 0);
+  band.add(bandAnchor);
+  rig.add(band);
+
+  // ear cups: lathe shell with bevelled rim, trim ring, driver disc, flattened torus cushion
+  const shellProfile = [
+    [0, -0.10], [0.40, -0.10], [0.40, -0.15], [0.45, -0.15], [0.50, -0.135], [0.53, -0.09],
+    [0.54, -0.02], [0.53, 0.05], [0.50, 0.105], [0.44, 0.14], [0.34, 0.158], [0.18, 0.165], [0, 0.165],
+  ].map(([r, y]) => new THREE.Vector2(r, y));
+  const shellGeo = new THREE.LatheGeometry(shellProfile, 128);
+  const ringGeo = new THREE.TorusGeometry(0.515, 0.012, 16, 128);
+  const driverGeo = new THREE.CylinderGeometry(0.33, 0.33, 0.05, 72);
+  const driverRingGeo = new THREE.TorusGeometry(0.26, 0.006, 12, 96);
+  const cushionGeo = new THREE.TorusGeometry(0.40, 0.125, 32, 128);
+  cushionGeo.rotateX(Math.PI / 2);
+  cushionGeo.scale(1, 0.6, 1);
+
+  const parts = { shells: [], cushions: [] };
+  const anchors = { headband: bandAnchor };
+  for (const s of [-1, 1]) {
+    const cup = new THREE.Group();
+    cup.position.set(s * 1.0, -0.2, 0);
+    cup.rotation.z = -s * Math.PI / 2; // local +Y points outward
+    const shell = new THREE.Mesh(shellGeo, metal);
+    const ring = new THREE.Mesh(ringGeo, trim);
+    ring.rotation.x = Math.PI / 2;
+    ring.position.y = 0.09;
+    shell.add(ring);
+    const driver = new THREE.Mesh(driverGeo, dark);
+    driver.position.y = -0.06;
+    const driverRing = new THREE.Mesh(driverRingGeo, trim);
+    driverRing.rotation.x = Math.PI / 2;
+    driverRing.position.y = -0.03;
+    driver.add(driverRing);
+    const cushion = new THREE.Mesh(cushionGeo, fabric);
+    cushion.position.y = -0.22;
+    cup.add(shell, driver, cushion);
+    rig.add(cup);
+    parts.shells.push(shell);
+    parts.cushions.push(cushion);
+    if (s === 1) {
+      const da = new THREE.Object3D(); da.position.set(0, 0.0, 0.0); driver.add(da);
+      const ca = new THREE.Object3D(); ca.position.set(0.28, 0.0, 0.0); cushion.add(ca);
+      anchors.driver = da;
+      anchors.cushion = ca;
+    }
+  }
+  rig.traverse((o) => { if (o.isMesh) { o.castShadow = true; } });
+
+  // shadow catcher
+  const catcher = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShadowMaterial({ opacity: 0.42 }));
+  catcher.rotation.x = -Math.PI / 2;
+  catcher.position.y = -0.98;
+  catcher.receiveShadow = true;
+  rig.add(catcher);
+
+  // state driven by the scrubbed timeline: transforms, camera, material only
+  const K = {
+    hero0: { rotY: -0.38, rotX: 0.09, posX: 0, posY: 0.22, camZ: 7.3, explode: 0, colour: 0 },
+    hero1: { rotY: -0.30, rotX: 0.07, posX: 0, posY: 0.18, camZ: 6.5, explode: 0, colour: 0 },
+    turn1: { rotY: Math.PI - 0.32, rotX: 0.0, posX: 0.95, posY: 0.1, camZ: 6.5, explode: 0, colour: 0 },
+    explodeMid: { rotY: 2 * Math.PI - 0.58, rotX: 0.16, posX: -0.25, posY: -0.05, camZ: 7.5, explode: 1, colour: 0 },
+    explodeEnd: { rotY: 2 * Math.PI - 0.42, rotX: 0.08, posX: 0.9, posY: 0.1, camZ: 6.5, explode: 0, colour: 0 },
+    colour1: { rotY: 2 * Math.PI - 0.15, rotX: 0.04, posX: 0.95, posY: 0.1, camZ: 6.4, explode: 0, colour: 1 },
+    final1: { rotY: 2 * Math.PI + 0.02, rotX: 0.05, posX: 0, posY: 0.18, camZ: 6.1, explode: 0, colour: 0 },
+  };
+  const S = { ...K.hero0 };
+  let portrait = false;
+  let dirty = true;
+  const markDirty = () => { dirty = true; };
+
+  const tmpV = new THREE.Vector3();
+  function applyState() {
+    const ex = S.explode * (portrait ? 0.75 : 1);
+    rig.rotation.set(S.rotX, S.rotY, 0);
+    rig.position.set(portrait ? 0 : S.posX, S.posY + (portrait ? 1.3 : 0), 0);
+    camera.position.set(0, 0.55, S.camZ * (portrait ? Math.max(1, 0.86 / camera.aspect) : 1));
+    camera.lookAt(lookAt.x, lookAt.y + (portrait ? 0.15 : 0), lookAt.z);
+    band.position.y = 0.72 * ex;
+    for (const sh of parts.shells) sh.position.y = 0.5 * ex;
+    for (const cu of parts.cushions) cu.position.y = -0.22 - 0.42 * ex;
+    catcher.position.y = -0.98 - 0.1 * ex;
+    metal.color.lerpColors(COLOUR.graphite.metal, COLOUR.sand.metal, S.colour);
+    fabric.color.lerpColors(COLOUR.graphite.fabric, COLOUR.sand.fabric, S.colour);
+    trim.color.lerpColors(COLOUR.graphite.trim, COLOUR.sand.trim, S.colour);
+    metal.roughness = 0.42 + 0.1 * S.colour;
+  }
+
+  // leader lines: label anchor to projected part position
+  const leads = document.querySelector('.leads');
+  const tags = [...document.querySelectorAll('.tag')];
+  const leadEls = {};
+  for (const name of ['headband', 'driver', 'cushion']) {
+    leadEls[name] = { line: leads.querySelector(`[data-lead="${name}"]`), dot: leads.querySelector(`[data-dot="${name}"]`), tag: tags.find((t) => t.dataset.anchor === name) };
+  }
+  function updateLeads() {
+    if (!html.classList.contains('motion')) return;
+    const box = leads.getBoundingClientRect();
+    const w = box.width, h = box.height;
+    for (const name in leadEls) {
+      const { line, dot, tag } = leadEls[name];
+      const vis = parseFloat(getComputedStyle(tag).opacity) > 0.02;
+      line.style.opacity = vis ? 1 : 0;
+      dot.style.opacity = vis ? 1 : 0;
+      if (!vis) continue;
+      const tr = tag.getBoundingClientRect();
+      const x1 = portrait ? tr.left - box.left + 4 : tr.left - box.left - 12;
+      const y1 = portrait ? tr.top - box.top - 10 : tr.top - box.top + 12;
+      anchors[name].getWorldPosition(tmpV).project(camera);
+      const x2 = (tmpV.x + 1) / 2 * w;
+      const y2 = (1 - tmpV.y) / 2 * h - (box.top);
+      line.setAttribute('x1', x1); line.setAttribute('y1', y1);
+      line.setAttribute('x2', x2); line.setAttribute('y2', y2);
+      dot.setAttribute('cx', x2); dot.setAttribute('cy', y2);
+    }
+  }
+
+  function resize() {
+    const w = canvas.clientWidth || window.innerWidth;
+    const h = canvas.clientHeight || window.innerHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    portrait = camera.aspect < 1;
+    camera.updateProjectionMatrix();
+    dirty = true;
+  }
+  resize();
+  if (scrub) window.addEventListener('resize', resize);
+
+  let active = true;
+  function frame() {
+    if (!dirty) return;
+    dirty = false;
+    applyState();
+    renderer.render(scene, camera);
+    updateLeads();
+  }
+  function setLoop(on) {
+    renderer.setAnimationLoop(on ? frame : null);
+    if (on) dirty = true;
+  }
+  document.addEventListener('visibilitychange', () => setLoop(!document.hidden && active));
+
+  if (scrub) {
+    gsap.registerPlugin(ScrollTrigger);
+    const go = (from, to, trigger, start, end) => gsap.fromTo(S, { ...from }, { ...to, ease: 'none', immediateRender: false, onUpdate: markDirty, scrollTrigger: { trigger, start, end, scrub: 0.5 } });
+    const hero = document.querySelector('.hero');
+    const turn = document.querySelector('.turn');
+    const explode = document.querySelector('.explode');
+    const colour = document.querySelector('.colour');
+    const final = document.querySelector('.final');
+
+    go(K.hero0, K.hero1, hero, 'top top', 'bottom top');
+    go(K.hero1, K.turn1, turn, 'top top', 'bottom top');
+
+    const exTl = gsap.timeline({ scrollTrigger: { trigger: explode, start: 'top top', end: 'bottom top', scrub: 0.5 } });
+    exTl.fromTo(S, { ...K.turn1 }, { ...K.explodeMid, duration: 0.42, ease: 'none', immediateRender: false, onUpdate: markDirty }, 0)
+      .fromTo(S, { ...K.explodeMid }, { ...K.explodeEnd, duration: 0.3, ease: 'none', immediateRender: false, onUpdate: markDirty }, 0.7)
+      .fromTo(tags, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.12, stagger: 0.05, ease: 'none', immediateRender: false, onUpdate: markDirty }, 0.2)
+      .to(tags, { autoAlpha: 0, duration: 0.08, ease: 'none', onUpdate: markDirty }, 0.62);
+
+    go(K.explodeEnd, K.colour1, colour, 'top top', 'bottom top');
+    const names = document.querySelectorAll('.colour-name');
+    gsap.fromTo(names[0], { autoAlpha: 1 }, { autoAlpha: 0, ease: 'none', immediateRender: false, scrollTrigger: { trigger: colour, start: '35% top', end: '55% top', scrub: 0.5 } });
+    gsap.fromTo(names[1], { autoAlpha: 0 }, { autoAlpha: 1, ease: 'none', immediateRender: false, scrollTrigger: { trigger: colour, start: '38% top', end: '58% top', scrub: 0.5 } });
+
+    const claims = document.querySelectorAll('.claim');
+    gsap.fromTo(claims[0], { autoAlpha: 1 }, { autoAlpha: 0, ease: 'none', immediateRender: false, scrollTrigger: { trigger: turn, start: '35% top', end: '50% top', scrub: 0.5 } });
+    gsap.fromTo(claims[1], { autoAlpha: 0 }, { autoAlpha: 1, ease: 'none', immediateRender: false, scrollTrigger: { trigger: turn, start: '40% top', end: '55% top', scrub: 0.5 } });
+
+    go(K.colour1, K.final1, final, 'top bottom', 'top top');
+
+    ScrollTrigger.create({
+      trigger: document.querySelector('main'),
+      start: 'top bottom',
+      end: 'bottom top',
+      onToggle: (self) => { active = self.isActive; setLoop(active && !document.hidden); },
+    });
+    ScrollTrigger.addEventListener('refresh', markDirty);
+    setLoop(true);
+  } else {
+    // reduced motion or GSAP missing: render the hero frame once, re-render on resize only
+    Object.assign(S, K.hero1);
+    const once = () => { applyState(); renderer.render(scene, camera); };
+    once();
+    let lastW = window.innerWidth;
+    window.addEventListener('resize', () => { if (window.innerWidth === lastW) return; lastW = window.innerWidth; resize(); once(); });
+  }
+}
+</script>
+</body>
+</html>

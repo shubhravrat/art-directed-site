@@ -40,6 +40,10 @@ Every token traces to a noun in the concept statement. A token with no noun behi
 
 The rule table lists 48 tells (plus 3 visual report-only checks) that mark a page as generated, from `blur-3xl` hero glows to em dashes in copy to three pricing tiers. Red rules fail on one instance. Yellow rules fail above a density threshold and can be waived only when the concept needs them (kraft paper is cream on purpose; a scroll narrative is the one moment). The waiver lives in DESIGN.md with a one-line reason, so the choice is visible.
 
+## Why there is a contemporary register
+
+The first two example sites came out as a ledger and a timetable: honest, slop-free, and dull, because the shared roll handed every director austerity constraints and the concept method pointed at printed matter. The rule now: the concept comes from the subject's world, the execution is a 2026 website. The first viewport carries imagery, a 3D or generative scene or display-scale type, one choreographed moment moves real objects, and the contrarian critic runs a scan test (could this be mistaken for a scanned document) beside the other three.
+
 ## Why the review is blind
 
 The reviewing directors see three screenshots and their own doctrine. Not the concept, not the code. If they cannot state the idea from the screenshots, the concept test fails. If a competitor's logo would fit unchanged, the swap test fails. If it could pass as a generic SaaS landing page, the category test fails. Scores are reported as they are. "Met the ship bar" is the strongest claim the skill is allowed to make.

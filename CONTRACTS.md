@@ -115,7 +115,7 @@ All scripts: Node ≥ 20, ESM, run from any cwd, `--json` prints machine output 
 
 | script | arguments | output | exit |
 |---|---|---|---|
-| `roll_axes.mjs` | `[--seed <int>] [--constraints 1\|2] [--mode full\|quick] [--json]` | starting value for each of the 6 divergence axes, 1–2 creative constraints, and (quick mode) one random director id | 0 |
+| `roll_axes.mjs` | `[--seed <int>] [--constraints 1\|2] [--mode full\|quick] [--austere] [--json]` | starting value for each of the 6 divergence axes, 1 to 2 creative constraints from the default pool (austerity constraints such as type-only hero or no photography only with `--austere`), and (quick mode) one random director id | 0 |
 | `palette.mjs` | `--roles surface=#hex,text=#hex,primary=#hex,accent=#hex [--name <x>] [--format css\|json\|md] [--strict]` | OKLCH tokens for each role, 11-step tonal scale per role (`<role>-50…950`), derived `hover`, `active`, `border`, `muted`, `text-on-<role>`, WCAG ratios and APCA Lc for text/surface, text/primary, accent/surface, text-on-primary/primary, text-on-accent/accent, muted/surface | 0; with `--strict` 1 if body text < 4.5:1 or Lc < 60 |
 | `type_scale.mjs` | `--ratio <n> [--base 16] [--min-base <px>] [--min-vw 390] [--max-vw 1440] [--steps -2:6] [--min-ratio <n>] [--format css\|json]` (defaults: min-base = base so step 0 never drops below 16px; min-ratio = ratio - 0.067 so display steps stay fluid; negative steps are fixed) | `--step--2 … --step-6` as `clamp()` custom properties, plus `--leading-tight/body/loose` and `--measure` | 0 |
 | `slop_lint.mjs` | `<path…> [--rules <yaml>] [--design <DESIGN.md>] [--site-type auto\|signup\|static] [--no-absence] [--json]` | per-rule hits with file:line, severity, status `fail\|warn\|report\|waived\|clean\|skipped` plus `invalidWaiver: true` when a waiver names a non-waivable rule, totals | 0 clean or all waived; 1 any red hit, yellow over threshold, or invalid waiver; 2 usage |
@@ -138,9 +138,9 @@ Directors see pitches with `director` stripped. Ballot file `review/ballots.json
 Ranking: 3 pitches, own pitch excluded. Score file `review/scores-round<n>.json`:
 ```json
 { "round": 1, "reviews": [ { "director": "06-typographer", "score": 8, "reason": "one sentence", "fix": "one concrete fix", "veto": null } ],
-  "tests": { "concept": "pass|fail: <stated idea>", "swap": "pass|fail", "category": "pass|fail" } }
+  "tests": { "concept": "pass|fail: <stated idea>", "swap": "pass|fail", "category": "pass|fail", "scan": "pass|fail" } }
 ```
-Ship bar: no veto, every score ≥ 7, mean ≥ 8, all three tests pass. Max 3 rounds. Quick mode reviews with the same 4 directors that pitched (03, 09, 10 plus the rolled one); the bar is unchanged.
+Ship bar: no veto, every score ≥ 7, mean ≥ 8, the concept, swap, category and scan tests pass. Max 3 rounds. Quick mode reviews with the same 4 directors that pitched (03, 09, 10 plus the rolled one); the bar is unchanged.
 
 `## Review log` rows: `| round | date | lint | checks | mean | min | vetoes | tests | ship |`.
 

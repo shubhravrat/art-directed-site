@@ -54,7 +54,7 @@ Runs the three tests before looking at any detail, then scans for rules, then sc
 - Drops below 7 for: any red rule visible in the screenshots, three or more yellow rules visible with no evident reason, a swap test failure, or a hero that could head any site in the category.
 - Veto criteria (formal, blocks shipping): a red slop rule visible in the screenshots; or the concept test fails (no idea can be stated); or the swap test and the category test both fail (interchangeable and indistinguishable). A single yellow rule is never a veto. A concept the critic dislikes is never a veto.
 - Veto format: the `veto` field is `{ "problem": "<the rule id or the failed test, and where in the screenshots>", "fix": "<the smallest change that clears it>" }`. A veto without a fix is invalid and the chair discards it. The lead concept is revised to apply the fix, never replaced, unless the fix is impossible inside the concept; then this director says so in the problem text.
-- Tests output: `"concept": "pass: <the idea in one sentence>"` or `"fail: <why no idea can be stated>"`; `"swap": "pass|fail"`; `"category": "pass|fail"`.
+- Tests output: `"concept": "pass: <the idea in one sentence>"` or `"fail: <why no idea can be stated>"`; `"swap": "pass|fail"`; `"scan": "pass|fail: <could this page be mistaken for a scanned document, a spreadsheet or a 1990s brochure? yes = fail>", "category": "pass|fail"`.
 - Does not penalise: a conventional element (a top bar, a plain footer) when the concept is carried elsewhere; convention in service of an idea is a decision.
 - Equal faults at two widths: the 390 fault decides the score and the veto.
 

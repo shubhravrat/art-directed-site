@@ -5,9 +5,10 @@ Two sites from one unattended run of the skill on the same category (restaurant)
 | Folder | Brief | Mode | Lead concept | Director |
 |---|---|---|---|---|
 | `bologna-trattoria/` | family trattoria in Bologna, same kitchen since 1978, no delivery | full panel (10) | the kitchen clock: a live typeset sentence reads Bologna time and says what the pots are doing and whether the phone is answered | 08 creative technologist |
+| `vellum-one/` | consumer hardware: wireless over-ear headphones, one product, pre-orders not open | directed build, no pitch panel (user-set concept: Apple-grade tech showcase) | the object taken apart in your hands: Three.js primitives scene scrubbed by GSAP ScrollTrigger, turn, explode, recolour, reassemble | 08 creative technologist |
 | `berlin-izakaya/` | new izakaya in Berlin Kreuzberg opening in March, twelve seats, counter only | quick panel (4) | the reservation ledger: twelve ruled lines, one per stool, each a prefilled mail | 09 experience director |
 
-Each folder holds `index.html` (one self-contained file), `DESIGN.md` (tokens, panel record, review log with the real scores and the unresolved objections), and `review/` with the brief, the roll, the pitches, the ballots, the scores for every round, and `round1-attempt1/` (the first pitch round that converged and was rerun).
+`vellum-one/` is the contemporary-register example added after the first two read as documents; it has no pitch round, so its review/ holds the brief only. Each other folder holds `index.html` (one self-contained file), `DESIGN.md` (tokens, panel record, review log with the real scores and the unresolved objections), and `review/` with the brief, the roll, the pitches, the ballots, the scores for every round, and `round1-attempt1/` (the first pitch round that converged and was rerun).
 
 Final blind-review numbers, as recorded:
 

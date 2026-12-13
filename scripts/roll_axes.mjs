@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 // roll_axes.mjs: random starting values for the six divergence axes plus creative constraints.
 // Contract: CONTRACTS.md section 3 (vocabularies) and section 4 (CLI).
-//   node scripts/roll_axes.mjs [--seed <int>] [--constraints 1|2] [--mode full|quick] [--json]
+//   node scripts/roll_axes.mjs [--seed <int>] [--constraints 1|2] [--mode full|quick] [--austere] [--json]
 // Exit 0 ok; 2 usage error.
 
 import { randomInt } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 export const USAGE =
-  'usage: roll_axes.mjs [--seed <int>] [--constraints 1|2] [--mode full|quick] [--json]';
+  'usage: roll_axes.mjs [--seed <int>] [--constraints 1|2] [--mode full|quick] [--austere] [--json]';
 
 export const AXES = {
   type: ['grotesque', 'neo-grotesque', 'geometric', 'humanist', 'old-style serif', 'transitional serif',
@@ -25,12 +25,15 @@ export const AXES = {
     'ambient', 'mechanical'],
 };
 
+// Default pool: constraints that sharpen a page without stripping it of material.
 export const CONSTRAINTS = [
-  'two colours only', 'one typeface', 'no photography', 'visible grid', 'type-only hero', 'no cards',
-  'no icons', 'one page one scroll', 'monochrome plus one accent', 'no rounded corners',
-  'horizontal narrative', 'nothing smaller than 16px', 'a single image', 'hand-drawn only',
-  'no hover states', 'no section backgrounds', 'every number tabular', 'one sentence per section',
+  'two colours only', 'one typeface', 'visible grid', 'no cards', 'no icons', 'one page one scroll',
+  'monochrome plus one accent', 'no rounded corners', 'horizontal narrative', 'nothing smaller than 16px',
+  'no section backgrounds', 'every number tabular', 'one sentence per section', 'one oversized image',
+  'the signature element fills the first viewport', 'motion only on the signature element',
 ];
+// Austerity pool: only with --austere. These produced pages that read as scanned documents when rolled blind.
+export const AUSTERE = ['no photography', 'type-only hero', 'a single image', 'hand-drawn only', 'no hover states'];
 
 // Directors eligible for the random quick-mode seat. 03, 09 and 10 are fixed panel members.
 export const DIRECTORS = ['01-swiss-modernist', '02-editorial-art-director', '04-luxury-minimalist',
@@ -49,13 +52,13 @@ export function mulberry32(seed) {
   };
 }
 
-export function roll({ seed, constraints = 1, mode = 'full' } = {}) {
+export function roll({ seed, constraints = 1, mode = 'full', austere = false } = {}) {
   const realSeed = Number.isInteger(seed) ? seed : randomInt(0, 2 ** 31 - 1);
   const next = mulberry32(realSeed);
   const pick = (arr) => arr[next(arr.length)];
   const axes = {};
   for (const k of Object.keys(AXES)) axes[k] = pick(AXES[k]);
-  const pool = [...CONSTRAINTS];
+  const pool = [...CONSTRAINTS, ...(austere ? AUSTERE : [])];
   const chosen = [];
   while (chosen.length < constraints && pool.length) chosen.push(pool.splice(next(pool.length), 1)[0]);
   const out = { seed: realSeed, axes, constraints: chosen };
@@ -72,7 +75,7 @@ export function formatText(r) {
 }
 
 export function parseArgs(argv) {
-  const out = { seed: undefined, constraints: 1, mode: 'full', json: false, help: false };
+  const out = { seed: undefined, constraints: 1, mode: 'full', austere: false, json: false, help: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     const val = () => { const v = argv[++i]; if (v === undefined) throw new Error(`${a} needs a value`); return v; };
@@ -84,6 +87,8 @@ export function parseArgs(argv) {
       const n = Number(val());
       if (n !== 1 && n !== 2) throw new Error('--constraints must be 1 or 2');
       out.constraints = n;
+    } else if (a === '--austere') {
+      out.austere = true;
     } else if (a === '--mode') {
       out.mode = val();
       if (!['full', 'quick'].includes(out.mode)) throw new Error('--mode must be full or quick');

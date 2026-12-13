@@ -41,6 +41,8 @@ ROLLED CONSTRAINTS (shared by the panel) AND YOUR STARTING AXES (yours alone; a 
 
 SIGNATURE RULE: the signature element may not be the literal illustration of your rolled graphics or motion axis, and may not be the brief's headline fact drawn once. Find the object, document or ritual in the subject's world that nobody else would pick.
 
+REGISTER RULE: the execution is a 2026 website (concept-method.md §Contemporary register). The first viewport carries imagery, a 3D or generative scene, or display-scale kinetic type; one choreographed moment moves real objects. A pitch whose page would read as a scanned document, a form or a brochure is rejected by the chair before round 2.
+
 Write a pitch of at most 120 words covering, in this order: the concept in one line; where it comes from in the subject's world; direction for type, colour, layout, graphics and motion (one clause each); the signature element; the main risk. Then set the six axis values using only these vocabularies:
 type: grotesque | neo-grotesque | geometric | humanist | old-style serif | transitional serif | didone | slab | mono | display | script
 layout: single-column | split | asymmetric | broken-grid | editorial-columns | poster | index-list | sidebar | horizontal-scroll | modular-blocks | full-bleed
@@ -137,11 +139,11 @@ Precondition: `slop_lint.mjs` exits 0 (clean or all waived) and `checks.mjs` exi
 
    <paste the text inside the ## Blind review prompt fence from references/directors/<id>.md>
    ```
-3. Each returns the review object (CONTRACTS §4 scores format): `{ "director", "score", "reason", "fix", "veto" }`. `10-contrarian-critic` also returns `tests` with the concept, swap and category results.
+3. Each returns the review object (CONTRACTS §4 scores format): `{ "director", "score", "reason", "fix", "veto" }`. `10-contrarian-critic` also returns `tests` with the concept, swap, category and scan results (scan: could it be mistaken for a scanned document, spreadsheet or 1990s brochure; yes = fail).
 4. Chair writes `review/scores-round<n>.json`: `round`, the `reviews` array, and `tests` copied from director 10's object. A review missing a field, or carrying a veto without a fix, goes back once; if still invalid it is recorded as score 7 with reason "invalid return", which neither blocks nor lifts the mean.
 5. `node scripts/tally.mjs --scores review/scores-round<n>.json --bar`
 
-Ship bar (exit 0): no veto, no score below 7, mean 8.0 or higher, concept, swap and category tests all pass.
+Ship bar (exit 0): no veto, no score below 7, mean 8.0 or higher, concept, swap, category and scan tests all pass.
 
 Below the bar:
 - Read `agreedFixes` (most-named first). It is a lexical grouping (shared significant words) and under-counts fixes that agree in substance but not in vocabulary; the chair reads all fixes once and merges groups that name the same change before counting. Apply every veto fix and every fix named by 2 or more directors, in DESIGN.md first, then in code.

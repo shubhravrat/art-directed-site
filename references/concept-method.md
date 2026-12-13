@@ -120,6 +120,20 @@ What each strong statement already decides:
 | appointment card | old-style serif | white, pale blue | single-column, small measure | type-only | none |
 | gutter flyer | display grotesque, oversized | dark-ground, one acid hue | poster, broken-grid | type-only | kinetic-type |
 
+
+## Contemporary register
+
+### The page is a 2026 website
+- What: the concept comes from the subject's world; the execution is a contemporary website, not a reproduction of the source object. A ledger concept gives you ruled rhythm and a numbered action, not a scanned ledger. A timetable concept gives you a live clock and a scrubbed scene, not a printed timetable.
+- Fits when: always, unless the user asks for a print-like or austere page.
+- In code: at least one of these carries the first viewport: full-bleed photography or video, a 3D or generative scene, an oversized product or object rendering, a kinetic type composition at display scale. Fluid layout across 390, 768 and 1440 with recomposition. One choreographed scroll or load moment that moves real objects (the signature element), guarded by reduced motion. A modern variable grotesque or a display face at wall size with tight tracking. Depth through imagery, lighting and layering, never through glass, glow or orbs.
+- On screenshot: at 1440 the first viewport reads as a current studio site, not a document, a form, or a scan. A stranger would guess the page was made this year.
+- Fails when: the page is text on paper with hairlines; the signature element is a table; placeholders dominate the first viewport; motion is absent because the roll said so; "print" or "paper" surface is chosen for a subject that is not print.
+
+Scan test (run by the contrarian critic beside the three blind tests): could this page be mistaken for a scanned document, a spreadsheet or a 1990s brochure page? If yes, fail.
+
+Placeholders in the first viewport: never a dashed box. When a photograph is missing, render an art-directed stand-in that belongs to the concept (a 3D primitive scene, a generative composition, a solid colour plate with a caption) and list it under `## Placeholders` as "stand-in visual, replace with photography of X".
+
 ## Divergence axes
 
 ### Six axes

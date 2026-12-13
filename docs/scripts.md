@@ -8,7 +8,7 @@ cd ~/.claude/skills/art-directed-site && npm install
 
 | Script | Purpose | Example |
 |---|---|---|
-| `roll_axes.mjs` | Random starting values for the six divergence axes plus 1 or 2 creative constraints. Seeded for reproducibility. Quick mode also draws one director. | `node scripts/roll_axes.mjs --constraints 2 --seed 1962 --json` |
+| `roll_axes.mjs` | Random starting values for the six divergence axes plus 1 or 2 creative constraints from a pool that never strips a page of material (austerity constraints only with `--austere`). Seeded for reproducibility. Quick mode also draws one director. | `node scripts/roll_axes.mjs --constraints 2 --seed 1962 --json` |
 | `palette.mjs` | OKLCH tokens from four role colours: 11-step tonal scales, derived hover, active, border, muted and text-on shades, WCAG and APCA report. | `node scripts/palette.mjs --roles surface=#F2EFE8,text=#1B1A17,primary=#1B1A17,accent=#B8441F --format md` |
 | `type_scale.mjs` | Fluid modular scale as CSS custom properties. Body stays 16px; display steps use clamp(). | `node scripts/type_scale.mjs --ratio 1.25 --format css` |
 | `slop_lint.mjs` | Scans source and built output against `slop-rules.yaml`. Honours DESIGN.md waivers and site facts. Exit 1 on any red hit, yellow over threshold or invalid waiver. | `node scripts/slop_lint.mjs ./site --design ./site/DESIGN.md` |

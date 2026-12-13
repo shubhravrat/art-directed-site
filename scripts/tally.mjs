@@ -144,7 +144,8 @@ export function tallyScores(data) {
   const below7 = scored.filter((r) => Number(r.score) < 7).map((r) => ({ director: r.director, score: r.score, fix: r.fix }));
   const vetoes = reviews.filter((r) => r.veto).map((r) => ({ director: r.director, veto: r.veto }));
   const tests = {};
-  for (const k of ['concept', 'swap', 'category']) tests[k] = { pass: /^pass/i.test(String(data.tests?.[k] ?? '')), text: data.tests?.[k] ?? 'missing' };
+  const keys = ['concept', 'swap', 'category', ...(data.tests && 'scan' in data.tests ? ['scan'] : [])];
+  for (const k of keys) tests[k] = { pass: /^pass/i.test(String(data.tests?.[k] ?? '')), text: data.tests?.[k] ?? 'missing' };
   const allPass = Object.values(tests).every((t) => t.pass);
   const ship = vetoes.length === 0 && min >= 7 && mean >= 8 && allPass && scores.length > 0;
   return { round: data.round ?? null, count: scores.length, invalid, mean, min, below7, vetoes, agreedFixes: groupFixes(reviews), tests, ship };

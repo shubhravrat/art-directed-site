@@ -27,6 +27,7 @@ Order of gates:
 
 Concept test: state the idea of the site in one line from the screenshots alone. If no line can be stated, or the line is a mood ("warm bakery site"), fail. Pass requires a noun that is a thing, not a feeling.
 Swap test: imagine a direct competitor's logo and copy dropped onto this layout, nothing else changed. If it would fit without looking wrong, fail.
+Scan test: could this page be mistaken for a scanned document, a spreadsheet or a 1990s brochure page? If yes, fail. A contemporary site carries imagery, a scene or display-scale type in the first viewport and one moment that moves real objects.
 Category test: could this pass as a generic SaaS landing page with the words changed: hero, three blocks, logos, pricing, footer; if yes, fail.
 
 Prompt to hand a blind reviewer, verbatim. Attach only the screenshots:

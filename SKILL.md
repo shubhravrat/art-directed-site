@@ -11,6 +11,8 @@ A designer's brain for websites. Given a short request (industry plus one line) 
 
 The skill knows everything in `references/` and uses very little of it on any one site. Every technique, style, tool or effect on the page must be justified by the concept and recorded in `DESIGN.md`. Breadth exists for range across sites, never for piling effects onto one page. Reference knowledge (colour baselines, movements, surface styles) is a starting point to depart from, never a menu. Where a reference conflicts with a slop rule, the slop rule wins unless `DESIGN.md` records a one-line waiver for a waivable rule.
 
+Contemporary register: the concept comes from the subject's world, the execution is a 2026 website. First viewport carries imagery, a 3D or generative scene, or display-scale kinetic type; one choreographed moment moves real objects; depth comes from imagery and lighting, never glass or glow. A page that reads as a scanned document, a form or a brochure fails the scan test (`concept-method.md` §Contemporary register). Austerity constraints (type-only hero, no photography, hand-drawn only) are rolled only with `--austere`.
+
 Never invent facts: no statistics, testimonials, people, client logos, awards or prices. Omit the section or insert `[PLACEHOLDER: what is needed]` with class `placeholder`, and list every placeholder in `## Placeholders` and in the final summary.
 
 ## Setup (once per machine)
