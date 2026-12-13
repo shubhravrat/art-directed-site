@@ -1,0 +1,7 @@
+{ "pitches": [
+  { "id": "P01", "director": "01-swiss-modernist", "concept": "grid", "axes": { "type": "neo-grotesque", "layout": "modular-blocks", "colour": "neutral-plus-one", "graphics": "geometric", "surface": "flat", "motion": "none" }, "text": "" },
+  { "id": "P02", "director": "02-editorial-art-director", "concept": "magazine", "axes": { "type": "didone", "layout": "editorial-columns", "colour": "two-colour", "graphics": "photography", "surface": "print", "motion": "one-load-moment" }, "text": "" },
+  { "id": "P03", "director": "04-luxury-minimalist", "concept": "poster", "axes": { "type": "didone", "layout": "poster", "colour": "two-colour", "graphics": "type-only", "surface": "print", "motion": "one-load-moment" }, "text": "" },
+  { "id": "P04", "director": "06-typographer", "concept": "index", "axes": { "type": "mono", "layout": "index-list", "colour": "mono-tonal", "graphics": "type-only", "surface": "terminal", "motion": "hover-only" }, "text": "" },
+  { "id": "P05", "director": "08-creative-technologist", "concept": "generative", "axes": { "type": "geometric", "layout": "full-bleed", "colour": "dark-ground", "graphics": "generative", "surface": "material", "motion": "ambient" }, "text": "" }
+] }

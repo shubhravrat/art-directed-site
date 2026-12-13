@@ -1,0 +1,54 @@
+# slop-rules-source.txt
+# Rule table converted into references/slop-rules.yaml. 48 rules: 44 pattern rules (43 tells + 1 white verify-only) + 4 absence checks.
+# Provenance: user's slop-check skill (set 1: 20 AI-slop tells; set 2: "30 reasons your site looks vibecoded", 3 overlaps).
+# Severity map: high -> red, med -> yellow, low -> white.
+#
+# severity | rule | don't | do
+red    | italic-word          | One italic word in the headline, usually an adverb        | Cut the word, or give it weight or size, not slant
+red    | sparkle              | Sparkle icons or ✨ labelling anything                     | Icon of the actual operation, or nothing
+red    | word-quiet           | "Quiet", "quietly" as a mood claim                         | State the mechanism that produces the quiet
+red    | pulsing-dot          | Pulsing green dot hard-coded as "live"                     | Bind to real state with all states, or a static label
+red    | hero-glow            | Blurred colour blobs behind the headline                   | Fix the emptiness with real content or scale
+red    | instrument-serif     | Instrument Serif                                           | A serif chosen for the voice, with the reason stated
+red    | pill-above-headline  | Rounded pill or badge above the h1                         | Delete; news goes in a banner or the headline
+red    | fake-stats           | Round unsourced numbers (99.9%, 10x, 2.3M)                 | Source inline or cut; describe the mechanism
+red    | harsh-gradients      | Violet→cyan gradients, gradient text                       | Flat brand colour or near-neighbour hues
+red    | rainbow              | Full-spectrum colour, conic gradients, hue-rotate          | Hue encodes state or category; one or two decorative hues
+red    | emoji                | Emoji as UI glyphs                                         | Real icons on the design grid, or nothing
+red    | liquid-glass         | backdrop-blur panels over flat colour                      | Solid surfaces with a border; glass only over layered content
+red    | em-dash              | Em dashes in copy                                          | Period, colon, parentheses; rewrite the sentence
+red    | fake-testimonials    | Invented quotes, Jane Doe, pravatar, Lorem ipsum           | Zero testimonials until one real linkable one exists
+red    | bento-grid           | Mismatched col-span tiles holding an icon and four words   | Plain list or two columns unless tiles hold real shots
+red    | terminal-window      | Traffic-light dots over a fake npm install                 | Record a real session, or cut it
+red    | not-x-its-y          | "It's not X, it's Y" framing                               | Say what it is on the first try
+red    | purple-black         | Violet accents on near-black                               | Derive colour from the subject's domain
+red    | radial-orbs          | Blurred circles floating behind content                    | Delete; depth from content, type scale, grounds
+yellow | arrows               | Arrow glyph on every button                                | Arrow only on links that leave the page or advance a flow
+yellow | dots                 | Middots gluing words or metadata                           | A real list, table, or definition list
+yellow | eyebrow              | Uppercase letterspaced label above every heading           | Delete; fix the heading
+yellow | cream                | Default warm off-white ground                              | Commit: true white, a real tint, or a dark ground
+yellow | card-everything      | Every block a rounded bordered shadowed card               | Cards only for separate equivalent objects; else rules and spacing
+yellow | numbered-sections    | 01 / 02 / 03 on unordered sections                         | Number only real sequences
+yellow | left-border          | Coloured left border on every emphasised block             | One real callout or quote at most
+yellow | three-cards          | Exactly three icon cards in a row                          | Count what you have; two blocks, a table, a list
+yellow | word-real            | "Real" as an anti-claim                                    | Name the specificity
+yellow | two-word-sentences   | Staccato two-word fragments in a row                       | One sentence with subject, verb, object
+yellow | scroll-fade          | Sections fading in on scroll                               | Content present on arrival; motion only where something changed
+yellow | dither               | Dither, noise, halftone textures with no reason            | Texture only when the subject is print, hardware, retro
+yellow | lucide-default       | Default 24px stroke-2 Lucide set everywhere                | Restroke and resize to the type; replace meaningful icons
+yellow | pure-white           | bg-white on every section, undecided                       | Choose a ground value for a reason
+yellow | drop-shadows         | shadow-lg on static sections                               | Shadow only on things that float
+yellow | inter-font           | Inter as the whole type system                             | Pair with a display face with a position, or pick a grotesque with character
+yellow | checkmark-bullets    | Walls of ✓ bullets                                         | Plain bullets or prose; ticks only in a comparison with crosses
+yellow | three-tiers          | Free / Pro / Enterprise with "Most popular"                | Price what is actually sold
+yellow | soft-radius          | One large radius on every element                          | Radius scale tied to element size
+yellow | dot-grid             | Graph-paper dot backgrounds                                | Flat colour or a real image; let alignment show the grid
+yellow | animated-arrows      | Arrow nudging right on hover everywhere                    | At most one primary CTA, or static
+yellow | hover-animations     | Scale, lift and transition-all on non-interactive things   | Hover only on clickable things; transition named properties
+yellow | neon                 | Max-saturation hues, glowing text-shadow                   | Desaturate, raise lightness; one neon accent at most
+yellow | pastel               | One -100 tint of every hue                                 | Narrow hue range, vary lightness and chroma
+white  | testimonial-shape    | Testimonial-shaped data; verify people are real            | Confirm sources; if any invented, cut all
+red    | no-tos               | No terms page on a site taking signups or payment          | Write real terms, link in the footer (absence check)
+red    | no-privacy           | No privacy or Impressum page on a site taking signups or payment | Write one matching what is collected (absence check)
+yellow | no-skeleton          | Async data with no loading state                           | Skeletons sized like the content (absence check)
+red    | no-demo              | Product never shown                                        | One honest screenshot or capture (absence check)

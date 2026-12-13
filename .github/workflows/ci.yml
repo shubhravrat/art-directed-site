@@ -1,0 +1,43 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: unit tests
+        run: node --test 'scripts/__tests__/*.test.mjs'
+      - name: slop linter catches the planted fixture
+        run: |
+          set +e
+          node scripts/slop_lint.mjs evals/fixtures/slop-sample
+          code=$?
+          set -e
+          test "$code" -eq 1
+      - name: slop linter passes the clean fixture
+        run: node scripts/slop_lint.mjs evals/fixtures/clean-sample
+      - name: yaml regexes compile
+        run: |
+          node -e "
+          import('yaml').then(async ({default: YAML}) => {
+            const fs = await import('fs');
+            const d = YAML.parse(fs.readFileSync('references/slop-rules.yaml','utf8'));
+            for (const r of d.rules) {
+              if (r.detect === 'absence' || r.detect === 'visual') continue;
+              for (const p of [].concat(r.detect)) new RegExp(p, 'g' + (r.flags || ''));
+            }
+            console.log(d.rules.length, 'rules ok');
+          })"
+      - name: screenshot and checks on the fixture
+        run: |
+          npx playwright install --with-deps chromium
+          node scripts/screenshot.mjs evals/fixtures/clean-sample/index.html --out /tmp/shots
+          node scripts/checks.mjs evals/fixtures/clean-sample/index.html --out /tmp/checks || true

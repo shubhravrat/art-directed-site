@@ -1,0 +1,7 @@
+{ "round": 2, "reviews": [
+  { "director": "01-swiss-modernist", "score": 9, "reason": "ok", "fix": "Tighten the hero grid gutters", "veto": null },
+  { "director": "06-typographer", "score": 8, "reason": "good", "fix": "Tighten the hero grid and fix the leading", "veto": null },
+  { "director": "09-experience-director", "score": 8, "reason": "fine", "fix": "Make the nav sticky on mobile", "veto": null },
+  { "director": "10-contrarian-critic", "score": 8, "reason": "sharp", "fix": "Lose the eyebrow label", "veto": null }
+],
+  "tests": { "concept": "pass: one rule under everything", "swap": "pass", "category": "pass" } }

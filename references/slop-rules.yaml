@@ -1,0 +1,637 @@
+# slop-rules.yaml — machine form of slop-rules-source.txt. Schema: CONTRACTS.md §2.
+# detect regexes are JavaScript RegExp source strings run over whole-file text (flags per rule).
+# scope copy: run on comment-blanked text, skipped in README/CHANGELOG/doc files.
+# threshold: total hits across the scan above which the rule fails. red is always 0.
+# waivable: only cream, bento-grid, dither, liquid-glass, scroll-fade, inter-font carry waivable: true; nothing else can be waived.
+version: 1
+severities:
+  red:    { fails: any_instance, waivable: false }
+  yellow: { fails: above_threshold, waivable: false }   # only rules with explicit waivable: true can be waived
+  white:  { fails: never, waivable: false }
+conditions:
+  always: {}
+  signup-or-payment: { fact: "Signup or payment", equals: "yes" }
+  async-data:        { fact: "Async data", equals: "yes" }
+
+rules:
+  # ---------------------------------------------------------------- red
+  - id: italic-word
+    group: type
+    severity: red
+    detect:
+      - '<h[1-3][^>]*>[^<]{0,120}<(em|i)\b'
+      - '<h[1-3][^>]*>[\s\S]{0,160}?class=["''][^"'']*\bitalic\b'
+    threshold: 0
+    dont: One italic word in the headline, usually an adverb
+    do: Cut the word, or give it weight or size, not slant
+    condition: always
+
+  - id: sparkle
+    group: graphics
+    severity: red
+    detect:
+      - '[✨\u{1F31F}\u{1FA84}]'
+      - '\bSparkles?\b'
+      - '\bWandSparkles\b'
+      - '\bsparkle'
+    flags: u
+    threshold: 0
+    dont: Sparkle icons or ✨ labelling anything
+    do: Icon of the actual operation, or nothing
+    condition: always
+
+  - id: word-quiet
+    group: copy
+    severity: red
+    scope: copy
+    detect: '\b[Qq]uiet(ly)?\b'
+    threshold: 0
+    dont: '"Quiet", "quietly" as a mood claim'
+    do: State the mechanism that produces the quiet
+    condition: always
+
+  - id: pulsing-dot
+    group: motion
+    severity: red
+    detect:
+      - 'animate-pulse[^"''`]*(bg-(green|emerald|lime)|rounded-full)'
+      - 'bg-(green|emerald|lime)-\d{3}[^"''`]*animate-pulse'
+      - 'animation:\s*pulse[\s\S]{0,200}border-radius:\s*(50%|9999px)'
+    threshold: 0
+    dont: Pulsing green dot hard-coded as "live"
+    do: Bind to real state with all states, or a static label
+    condition: always
+
+  - id: hero-glow
+    group: color-surface
+    severity: red
+    detect:
+      - 'blur-(2xl|3xl)'
+      - 'blur-\[\d{2,}px\]'
+      - 'filter:\s*blur\((4[0-9]|[5-9][0-9]|1[0-9]{2})px\)'
+    threshold: 0
+    dont: Blurred colour blobs behind the headline
+    do: Fix the emptiness with real content or scale
+    condition: always
+
+  - id: instrument-serif
+    group: type
+    severity: red
+    detect: 'Instrument(\s|\+|_)?Serif'
+    threshold: 0
+    dont: Instrument Serif
+    do: A serif chosen for the voice, with the reason stated
+    condition: always
+
+  - id: pill-above-headline
+    group: layout
+    severity: red
+    detect:
+      - 'rounded-full[^"''`]*(border|bg-)[\s\S]{0,400}?<h1'
+      - '\bbadge\b[\s\S]{0,300}?<h1'
+    threshold: 0
+    dont: Rounded pill or badge above the h1
+    do: Delete; news goes in a banner or the headline
+    condition: always
+
+  - id: fake-stats
+    group: copy
+    severity: red
+    scope: copy
+    detect:
+      - '\b99(\.9+)?%'
+      - '\b\d{1,3}(\.\d)?x\s+(faster|better|more|fewer)'
+      - '\b\d+(\.\d+)?[MK]\+?\s+(users|developers|teams|downloads|requests|customers)'
+      - '\b10,?000\+?\s+(users|teams|companies)'
+    threshold: 0
+    dont: Round unsourced numbers (99.9%, 10x, 2.3M)
+    do: Source inline or cut; describe the mechanism
+    condition: always
+
+  - id: harsh-gradients
+    group: color-surface
+    severity: red
+    detect:
+      - 'bg-gradient-to-\w+[^"''`]*from-(purple|violet|fuchsia|pink|indigo|cyan|blue)-\d{3}[^"''`]*to-(purple|violet|fuchsia|pink|indigo|cyan|blue|emerald)-\d{3}'
+      - 'bg-clip-text[^"''`]*text-transparent'
+      - 'background-clip:\s*text'
+    threshold: 0
+    dont: Violet→cyan gradients, gradient text
+    do: Flat brand colour or near-neighbour hues
+    condition: always
+
+  - id: rainbow
+    group: color-surface
+    severity: red
+    detect:
+      - '(from|via|to)-(red|orange|yellow)-\d{3}[\s\S]{0,60}(from|via|to)-(green|teal|cyan|blue)-\d{3}'
+      - 'conic-gradient'
+      - 'hue-rotate'
+    threshold: 0
+    dont: Full-spectrum colour, conic gradients, hue-rotate
+    do: Hue encodes state or category; one or two decorative hues
+    condition: always
+
+  - id: emoji
+    group: graphics
+    severity: red
+    detect: '[\u{1F300}-\u{1F6FF}\u{1F900}-\u{1FAFF}\u{2600}-\u{2712}\u{2715}-\u{27A0}\u{27A2}-\u{27BF}]'
+    flags: u
+    threshold: 0
+    dont: Emoji as UI glyphs
+    do: Real icons on the design grid, or nothing
+    condition: always
+
+  - id: liquid-glass
+    group: color-surface
+    severity: red
+    waivable: true
+    detect:
+      - 'backdrop-(blur|filter)'
+      - 'backdrop-filter:\s*blur'
+      - 'glassmorphism|\.glass\b|class=["''][^"'']*\bglass\b'
+    threshold: 0
+    dont: backdrop-blur panels over flat colour
+    do: Solid surfaces with a border; glass only over layered content
+    condition: always
+
+  - id: em-dash
+    group: copy
+    severity: red
+    scope: copy
+    detect:
+      - '\s—\s'
+      - '\w—\w'
+      - '&mdash;'
+    threshold: 0
+    dont: Em dashes in copy
+    do: Period, colon, parentheses; rewrite the sentence
+    condition: always
+
+  - id: fake-testimonials
+    group: copy
+    severity: red
+    scope: copy
+    detect:
+      - '(CTO|CEO|Founder|VP of \w+|Head of \w+)\s*,?\s*(Acme|TechCorp|StartupX|Example\s?Co|Company Inc)'
+      - 'randomuser\.me|pravatar|unsplash\.com/[\s\S]{0,40}(face|portrait)'
+      - '\b(Jane|John)\s+Doe\b'
+      - '\bLorem ipsum\b'
+    threshold: 0
+    dont: Invented quotes, Jane Doe, pravatar, Lorem ipsum
+    do: Zero testimonials until one real linkable one exists
+    condition: always
+
+  - id: bento-grid
+    group: layout
+    severity: red
+    waivable: true
+    detect:
+      - '\bbento\b'
+      - '(col|row)-span-2[\s\S]{0,300}(col|row)-span-2'
+      - 'grid-cols-(4|6)[^"''`]*auto-rows'
+    threshold: 0
+    dont: Mismatched col-span tiles holding an icon and four words
+    do: Plain list or two columns unless tiles hold real shots
+    condition: always
+
+  - id: terminal-window
+    group: graphics
+    severity: red
+    detect:
+      - '(bg-red-500|#ff5f56)[\s\S]{0,120}(bg-yellow|#ffbd2e)[\s\S]{0,120}(bg-green|#27c93f)'
+      - '\bterminal\b[^"''`]{0,40}(window|mock|demo|frame)'
+      - '\$\s+npm\s+(i|install)\s[\s\S]{0,60}(✓|✔|done)'
+    flags: i
+    threshold: 0
+    dont: Traffic-light dots over a fake npm install
+    do: Record a real session, or cut it
+    condition: always
+
+  - id: not-x-its-y
+    group: copy
+    severity: red
+    scope: copy
+    detect:
+      - '\b(it''?s|this is|we''?re|that''?s)\s+not\s+(just\s+)?(a|an|the)?\s*[\w\s-]{2,30},?\s*(it''?s|it is|this is)\b'
+    flags: i
+    threshold: 0
+    dont: '"It''s not X, it''s Y" framing'
+    do: Say what it is on the first try
+    condition: always
+
+  - id: purple-black
+    group: color-surface
+    severity: red
+    detect:
+      - '(bg|from|to|text|border)-(purple|violet|indigo)-(4|5|6)\d{2}[\s\S]{0,200}(bg|from|to)-(black|zinc-9|neutral-9|gray-9)'
+      - '#(6|7|8)[0-9a-fA-F][0-3][0-9a-fA-F](f|e|d)[0-9a-fA-F]\b'
+      - '\b(bg|text)-\[#(6d28d9|7c3aed|8b5cf6|a855f7|6366f1)\]'
+    threshold: 0
+    dont: Violet accents on near-black
+    do: Derive colour from the subject's domain
+    condition: always
+
+  - id: radial-orbs
+    group: color-surface
+    severity: red
+    detect:
+      - 'absolute[^"''`]*rounded-full[^"''`]*(blur|opacity-\d|mix-blend)'
+      - 'radial-gradient\(circle[^)]*\)[^;]*;\s*(filter|opacity)'
+      - '\borb\b'
+    threshold: 0
+    dont: Blurred circles floating behind content
+    do: Delete; depth from content, type scale, grounds
+    condition: always
+
+  # ------------------------------------------------------------- yellow
+  - id: arrows
+    group: graphics
+    severity: yellow
+    scope: copy
+    detect:
+      - '[→↗➡➜⮕]'
+      - '\bArrow(Up)?Right\b'
+      - '-&gt;\s*<'
+    threshold: 2
+    dont: Arrow glyph on every button
+    do: Arrow only on links that leave the page or advance a flow
+    condition: always
+
+  - id: dots
+    group: copy
+    severity: yellow
+    scope: copy
+    detect:
+      - '>[^<>\n]{2,40}\s[·•●]\s[^<>\n]{2,40}<'
+      - '[''"][^''"\n]{2,40}\s[·•]\s[^''"\n]{2,40}[''"]'
+    threshold: 2
+    dont: Middots gluing words or metadata
+    do: A real list, table, or definition list
+    condition: always
+
+  - id: eyebrow
+    group: type
+    severity: yellow
+    detect:
+      - 'uppercase[^"''`]*tracking-(wide|wider|widest)'
+      - 'tracking-(wide|wider|widest)[^"''`]*uppercase'
+      - 'text-(\[?10px\]?|xs)[^"''`]*uppercase[^"''`]*tracking'
+      - 'letter-spacing:\s*0?\.(1|15|2)\d*em[\s\S]{0,120}text-transform:\s*uppercase'
+    threshold: 2
+    dont: Uppercase letterspaced label above every heading
+    do: Delete; fix the heading
+    condition: always
+
+  - id: cream
+    group: color-surface
+    severity: yellow
+    waivable: true
+    detect:
+      - '#(?![fF]{6}\b)[fF][0-9a-fA-F][eEfF][0-9a-fA-F][b-fB-F][0-9a-fA-F]\b'
+      - '\bbg-(amber|orange|stone|yellow)-50\b'
+      - '\bbg-\[#[fF]{2}[a-fA-F0-9]{2}[eEfF][a-fA-F0-9]\]'
+    threshold: 0
+    dont: Default warm off-white ground
+    do: 'Commit: true white, a real tint, or a dark ground'
+    condition: always
+
+  - id: card-everything
+    group: layout
+    severity: yellow
+    detect:
+      - 'rounded-(xl|2xl|3xl)[^"''`]*\bborder\b[^"''`]*shadow'
+      - '\bshadow-(sm|md)\b[^"''`]*rounded-(xl|2xl)'
+      - 'class=["''][^"'']*\bcard\b'
+    threshold: 6
+    dont: Every block a rounded bordered shadowed card
+    do: Cards only for separate equivalent objects; else rules and spacing
+    condition: always
+
+  - id: numbered-sections
+    group: layout
+    severity: yellow
+    detect:
+      - '>\s*0[1-9]\s*<'
+      - '[''"]0[1-9][''"]\s*[,}\)]'
+      - 'content:\s*counter'
+    threshold: 3
+    dont: 01 / 02 / 03 on unordered sections
+    do: Number only real sequences
+    condition: always
+
+  - id: left-border
+    group: layout
+    severity: yellow
+    detect:
+      - 'border-l-(2|4|8)\b'
+      - 'border-left:\s*\d+px\s+solid'
+    threshold: 2
+    dont: Coloured left border on every emphasised block
+    do: One real callout or quote at most
+    condition: always
+
+  - id: three-cards
+    group: layout
+    severity: yellow
+    detect:
+      - '(?<![:\w-])grid-cols-3|repeat\(3,'
+      - '(md|lg):grid-cols-3'
+    threshold: 2
+    dont: Exactly three icon cards in a row
+    do: Count what you have; two blocks, a table, a list
+    condition: always
+
+  - id: word-real
+    group: copy
+    severity: yellow
+    scope: copy
+    detect:
+      - '\b[Rr]eal\b(?!\s*-?\s*(time|estate|world\b))'
+      - '\bactually\s+works\b'
+    threshold: 1
+    dont: '"Real" as an anti-claim'
+    do: Name the specificity
+    condition: always
+
+  - id: two-word-sentences
+    group: copy
+    severity: yellow
+    scope: copy
+    detect: '(?<!\w)[A-Z][a-z]+ [a-z]+\. [A-Z][a-z]+ [a-z]+\.'
+    threshold: 1
+    dont: Staccato two-word fragments in a row
+    do: One sentence with subject, verb, object
+    condition: always
+
+  - id: scroll-fade
+    group: motion
+    severity: yellow
+    waivable: true
+    detect:
+      - 'whileInView'
+      - 'IntersectionObserver'
+      - '\bAOS\b'
+      - 'data-aos'
+      - 'animate-(fade-?in|in)\b'
+      - '\bScrollTrigger\b'
+      - 'animation-timeline:\s*view\('
+    threshold: 0
+    dont: Sections fading in on scroll
+    do: Content present on arrival; motion only where something changed
+    condition: always
+
+  - id: dither
+    group: graphics
+    severity: yellow
+    waivable: true
+    detect:
+      - '\bdither'
+      - 'feTurbulence'
+      - '\bbayer\b'
+      - 'noise\.(png|svg|webp)'
+      - 'url\(["'']?data:image/svg\+xml[^)]*turbulence'
+    threshold: 0
+    dont: Dither, noise, halftone textures with no reason
+    do: Texture only when the subject is print, hardware, retro
+    condition: always
+
+  - id: lucide-default
+    group: graphics
+    severity: yellow
+    detect:
+      - 'from\s+["'']lucide(-react|-astro|-svelte|-vue)?["'']'
+      - 'lucide\.dev'
+    threshold: 1
+    dont: Default 24px stroke-2 Lucide set everywhere
+    do: Restroke and resize to the type; replace meaningful icons
+    condition: always
+
+  - id: pure-white
+    group: color-surface
+    severity: yellow
+    detect:
+      - 'background(-color)?:\s*(#fff(fff)?|white)\b'
+      - '\bbg-white\b(?!/)'
+    threshold: 5
+    dont: bg-white on every section, undecided
+    do: Choose a ground value for a reason
+    condition: always
+
+  - id: drop-shadows
+    group: color-surface
+    severity: yellow
+    detect:
+      - '\bshadow-(lg|xl|2xl)\b'
+      - 'box-shadow:\s*0\s+\d{2,}px'
+      - '\bdrop-shadow-(lg|xl|2xl)\b'
+    threshold: 4
+    dont: shadow-lg on static sections
+    do: Shadow only on things that float
+    condition: always
+
+  - id: inter-font
+    group: type
+    severity: yellow
+    waivable: true
+    detect:
+      - 'font-family:[^;]*\bInter\b'
+      - 'family=Inter[:&"'']'
+      - 'next/font/google[\s\S]{0,120}\bInter\b'
+      - '@fontsource[^"'']*/inter\b'
+    threshold: 0
+    dont: Inter as the whole type system
+    do: Pair with a display face with a position, or pick a grotesque with character
+    condition: always
+
+  - id: checkmark-bullets
+    group: graphics
+    severity: yellow
+    detect:
+      - '[✓✔✅]'
+      - '\bCheck(Circle|Circle2|Square)?\b\s*/?>'
+      - '\bCheckIcon\b'
+    threshold: 3
+    dont: Walls of ✓ bullets
+    do: Plain bullets or prose; ticks only in a comparison with crosses
+    condition: always
+
+  - id: three-tiers
+    group: structure
+    severity: yellow
+    detect:
+      - '\b(free|starter|basic)\b[\s\S]{0,400}\b(pro|plus|growth)\b[\s\S]{0,400}\b(enterprise|business|scale)\b'
+      - 'most\s+popular'
+    flags: i
+    threshold: 0
+    dont: Free / Pro / Enterprise with "Most popular"
+    do: Price what is actually sold
+    condition: always
+
+  - id: soft-radius
+    group: color-surface
+    severity: yellow
+    detect:
+      - 'rounded-(xl|2xl|3xl)'
+      - 'border-radius:\s*(1[2-9]|[2-9]\d)px'
+    threshold: 8
+    dont: One large radius on every element
+    do: Radius scale tied to element size
+    condition: always
+
+  - id: dot-grid
+    group: color-surface
+    severity: yellow
+    detect:
+      - 'radial-gradient\([^)]*\)\s*;?\s*background-size:\s*\d{1,2}px'
+      - 'bg-\[radial-gradient'
+      - '\bdot-?(grid|pattern)\b'
+      - '\bgrid-pattern\b'
+    threshold: 0
+    dont: Graph-paper dot backgrounds
+    do: Flat colour or a real image; let alignment show the grid
+    condition: always
+
+  - id: animated-arrows
+    group: motion
+    severity: yellow
+    detect:
+      - 'group-hover:translate-x'
+      - 'hover:translate-x-\d[\s\S]{0,80}(Arrow|→)'
+      - 'transition[^"''`]*transform[\s\S]{0,120}Arrow'
+    threshold: 1
+    dont: Arrow nudging right on hover everywhere
+    do: At most one primary CTA, or static
+    condition: always
+
+  - id: hover-animations
+    group: motion
+    severity: yellow
+    detect:
+      - 'hover:scale-1\d{2}'
+      - 'hover:-translate-y'
+      - 'hover:shadow-(xl|2xl)'
+      - 'transition-all\b'
+      - 'transition:\s*all\b'
+    threshold: 5
+    dont: Scale, lift and transition-all on non-interactive things
+    do: Hover only on clickable things; transition named properties
+    condition: always
+
+  - id: neon
+    group: color-surface
+    severity: yellow
+    detect:
+      - '#[01][fe][fe][fe][fe][fe]\b'
+      - '#[fe]{2}0[01][fe]{2}\b'
+      - '(bg|text|shadow)-\[#(00f|0ff|f0f|39ff14|00ffcc)'
+      - 'text-shadow:[^;]*0\s+0\s+\d{2,}px'
+    flags: i
+    threshold: 2
+    dont: Max-saturation hues, glowing text-shadow
+    do: Desaturate, raise lightness; one neon accent at most
+    condition: always
+
+  - id: pastel
+    group: color-surface
+    severity: yellow
+    detect:
+      - '\b(bg|text|border)-(pink|purple|blue|green|yellow|indigo|teal)-(100|200)\b'
+      - '#[fe][cde][cdeab][fe][cde][fe]\b'
+    flags: i
+    threshold: 4
+    dont: One -100 tint of every hue
+    do: Narrow hue range, vary lightness and chroma
+    condition: always
+
+  # -------------------------------------------------------------- white
+  - id: testimonial-shape
+    group: copy
+    severity: white
+    scope: copy
+    detect: '["''][^"''\n]{30,200}["'']\s*[,\}][\s\S]{0,80}(author|name|role|title)\s*[:=]'
+    threshold: 3
+    dont: Testimonial-shaped data; verify people are real
+    do: Confirm sources; if any invented, cut all
+    condition: always
+
+  # ------------------------------------------------------------- visual (report only, reviewer checks screenshots)
+  - id: uniform-section-rhythm
+    group: layout
+    severity: white
+    detect: visual
+    threshold: 0
+    dont: Every section the same height, same padding, same centred heading over a row of equal blocks
+    do: Vary density and height; one dense section, one sparse; let one section break the column
+    condition: always
+
+  - id: no-focal-point
+    group: layout
+    severity: white
+    detect: visual
+    threshold: 0
+    dont: Squint test shows no single dominant element per screen
+    do: One element per viewport is largest, darkest or most saturated; everything else steps down
+    condition: always
+
+  - id: category-generic
+    group: structure
+    severity: white
+    detect: visual
+    threshold: 0
+    dont: Page passes as a generic SaaS landing page or as a competitor's site after a logo swap
+    do: Signature element from the subject's own world; palette, type and layout derived from the concept
+    condition: always
+
+  # ------------------------------------------------------------ absence
+  - id: no-tos
+    group: absence
+    severity: red
+    detect: absence
+    probe:
+      - '(^|/|-)terms(-|/|\.|$)'
+      - '(^|/)tos(/|\.|$)'
+      - '(^|/|-)agb(-|/|\.|$)'
+      - 'nutzungsbedingungen'
+      - 'terms-?of-?(service|use)'
+      - 'terms-?and-?conditions'
+    threshold: 0
+    dont: No terms page on a site taking signups or payment
+    do: Write real terms, link in the footer
+    condition: signup-or-payment
+
+  - id: no-privacy
+    group: absence
+    severity: red
+    detect: absence
+    probe: ['privacy', 'datenschutz', 'privacidad', 'impressum']
+    threshold: 0
+    dont: No privacy or Impressum page on a site taking signups or payment
+    do: Write one matching what is collected
+    condition: signup-or-payment
+
+  - id: no-skeleton
+    group: absence
+    severity: yellow
+    detect: absence
+    probe: ['skeleton', 'shimmer', 'loading\.(t|j)sx?$', 'placeholder-?load', 'suspense']
+    threshold: 0
+    dont: Async data with no loading state
+    do: Skeletons sized like the content
+    condition: async-data
+
+  - id: no-demo
+    group: absence
+    severity: red
+    detect: absence
+    probe:
+      - '(^|/|-)demos?(-|/|\.|$)'
+      - 'screenshot'
+      - '\.(mp4|webm|gif)$'
+      - 'asciinema'
+      - 'playground'
+      - '(^|/)sandbox(/|\.|$)'
+    threshold: 0
+    dont: Product never shown
+    do: One honest screenshot or capture
+    condition: signup-or-payment

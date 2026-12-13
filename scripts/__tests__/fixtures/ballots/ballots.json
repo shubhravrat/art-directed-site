@@ -1,0 +1,8 @@
+{ "ballots": [
+  { "director": "01-swiss-modernist", "ranking": ["P03","P02","P04"], "flaws": { "P05": "no grid" }, "steal": { "from": "P03", "element": "the single rule under the headline" } },
+  { "director": "02-editorial-art-director", "ranking": ["P03","P04","P01"], "flaws": { "P05": "noisy", "P01": "too plain" }, "steal": { "from": "P04", "element": "index nav" } },
+  { "director": "04-luxury-minimalist", "ranking": ["P04","P02","P01"], "flaws": { "P05": "noisy" }, "steal": { "from": "P03", "element": "poster hero" } },
+  { "director": "06-typographer", "ranking": ["P02","P03","P01"], "flaws": { "P01": "generic" }, "steal": { "from": "P02", "element": "drop caps" } },
+  { "director": "08-creative-technologist", "ranking": ["P04","P03","P02"], "flaws": { "P01": "generic" }, "steal": { "from": "P03", "element": "two-colour palette" } }
+],
+  "vetoes": [ { "director": "09-experience-director", "pitch": "P05", "problem": "unreadable on mobile", "fix": "drop the generative layer below 768px" } ] }

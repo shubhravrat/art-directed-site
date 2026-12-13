@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zwölf Plätze am Tresen in Kreuzberg, Izakaya ab März</title>
+<meta name="description" content="Eine neue Izakaya in Berlin Kreuzberg: zwölf Plätze an einem Tresen, Eröffnung im März. Reservieren Sie per Zeile im Buch, wir bestätigen per Antwort.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Zwölf Plätze am Tresen in Kreuzberg, Izakaya ab März">
+<meta property="og:description" content="Eine neue Izakaya in Berlin Kreuzberg: zwölf Plätze an einem Tresen, Eröffnung im März. Reservieren Sie per Zeile im Buch, wir bestätigen per Antwort.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231b2b57'/%3E%3Crect x='5' y='21' width='22' height='2' fill='%238f6400'/%3E%3Crect x='5' y='9' width='22' height='1' fill='%23ece9e1'/%3E%3Crect x='5' y='15' width='22' height='1' fill='%23ece9e1'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+@layer tokens, base, layout, components, motion;
+
+@layer tokens {
+  :root {
+    --color-surface: #ece9e1;
+    --color-text: #1b2b57;
+    --color-primary: #1b2b57;
+    --color-accent: #8f6400;
+    --color-accent-hover: #795400;
+    --color-accent-active: #6b4a00;
+    --color-surface-border: #bebebc;
+    --ink2-tint: #b4995a;
+    --ink2-tint-hover: #aa8c47;
+  }
+  @supports (color: oklch(0% 0 0)) {
+    :root {
+      --color-surface: oklch(93.4% 0.011 89.7);
+      --color-text: oklch(30.1% 0.082 266.5);
+      --color-primary: oklch(30.1% 0.082 266.5);
+      --color-accent: oklch(53.4% 0.111 79.2);
+      --color-accent-hover: oklch(47.4% 0.099 79.2);
+      --color-accent-active: oklch(43.4% 0.090 79.2);
+      --color-surface-border: oklch(80.0% 0.003 89.7);
+      --ink2-tint: color-mix(in oklch, var(--color-accent) 60%, var(--color-surface));
+      --ink2-tint-hover: color-mix(in oklch, var(--color-accent) 70%, var(--color-surface));
+    }
+  }
+  :root {
+    --rule: 1px solid currentColor;
+
+    --step--1: clamp(0.875rem, 0.86rem + 0.06vw, 0.9rem);
+    --step-0: clamp(1.063rem, 1.039rem + 0.095vw, 1.125rem);
+    --step-1: clamp(1.257rem, 1.201rem + 0.228vw, 1.406rem);
+    --step-2: clamp(1.487rem, 1.386rem + 0.413vw, 1.758rem);
+    --step-3: clamp(1.759rem, 1.597rem + 0.668vw, 2.197rem);
+    --step-display: clamp(2.25rem, 1rem + 5vw, 6rem);
+    --leading-tight: 1.1;
+    --leading-body: 1.5;
+    --measure: 65ch;
+
+    --space-1: clamp(0.25rem, 0.24rem + 0.05vw, 0.3rem);
+    --space-2: clamp(0.5rem, 0.47rem + 0.1vw, 0.6rem);
+    --space-3: clamp(0.75rem, 0.71rem + 0.15vw, 0.9rem);
+    --space-4: clamp(1rem, 0.95rem + 0.2vw, 1.2rem);
+    --space-6: clamp(1.5rem, 1.4rem + 0.35vw, 1.85rem);
+    --space-8: clamp(2rem, 1.85rem + 0.55vw, 2.6rem);
+    --space-12: clamp(3rem, 2.7rem + 0.9vw, 4rem);
+    --space-16: clamp(4rem, 3.5rem + 1.5vw, 5.6rem);
+    --gutter: max(var(--space-4), env(safe-area-inset-left));
+
+    --font-sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "IBM Plex Mono", "SFMono-Regular", Menlo, monospace;
+    --dur-fast: 150ms;
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--color-surface); color: var(--color-text); }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: var(--step-0);
+    line-height: var(--leading-body);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-weight: 600; line-height: var(--leading-tight); margin: 0; }
+  p, dl, ol, ul, figure { margin: 0; }
+  a { color: inherit; text-decoration-color: var(--color-accent); text-decoration-thickness: 1.5px; text-underline-offset: 0.15em; }
+  button { font: inherit; color: inherit; background: none; border: var(--rule); cursor: pointer; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  :focus:not(:focus-visible) { outline: none; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .placeholder { outline: 1.5px dashed currentColor; outline-offset: 3px; padding: 0 0.25em; font: inherit; }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+}
+
+@layer layout {
+  .skip { position: absolute; inset-inline-start: var(--space-4); translate: 0 -200%; padding: var(--space-2) var(--space-4); background: var(--color-primary); color: var(--color-surface); z-index: 2; }
+  .skip:focus-visible { translate: 0 var(--space-4); }
+
+  .page { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 100dvh; }
+
+  .cover { background: var(--color-primary); color: var(--color-surface); }
+  .cover-in { padding: var(--space-4) var(--gutter) var(--space-2); }
+  .cover .mark { font-size: var(--step--1); padding-block-end: var(--space-2); border-block-end: 1.5px solid var(--color-accent); margin-block-end: var(--space-4); }
+  .cover .name { font-size: var(--step-1); font-weight: 600; display: inline-block; margin-block-end: var(--space-3); }
+  .cover .what { font-size: var(--step-0); max-inline-size: 40ch; }
+  .cover dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: var(--space-4); row-gap: 0; margin-block-start: var(--space-4); border-block-start: var(--rule); }
+  .cover dt, .cover dd { padding-block: var(--space-2); border-block-end: var(--rule); margin: 0; }
+  .cover .more summary { cursor: pointer; padding-block: var(--space-2); min-block-size: 44px; display: flex; align-items: center; gap: var(--space-3); border-block-end: var(--rule); }
+  .cover .more summary::after { content: "anzeigen"; margin-inline-start: auto; text-decoration: underline; text-underline-offset: 0.15em; }
+  .cover .more[open] summary::after { content: "schließen"; }
+  .cover .more dl { margin-block-start: 0; border-block-start: 0; }
+
+  /* 390: the navy inside cover carries on behind the headline, the stepper and line 1 of the book */
+  main { padding: 0 var(--gutter) var(--space-12); }
+  .intro, .book-head, .ledger > li:first-child { background: var(--color-primary); color: var(--color-surface); margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
+  .intro { padding-block: var(--space-3) var(--space-4); }
+  .intro h1 { font-size: var(--step-display); line-height: 0.98; letter-spacing: -0.02em; }
+  .intro .lede { margin-block-start: var(--space-3); max-inline-size: var(--measure); }
+
+  .book-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-3) var(--space-6); border-block-end: var(--rule); padding-block: var(--space-2) var(--space-3); }
+  .book-head h2 { font-size: var(--step-2); }
+  .book-head .how-line { flex-basis: 100%; max-inline-size: var(--measure); margin: 0; font-size: var(--step--1); }
+
+  .aside { margin-block-start: var(--space-12); display: grid; gap: var(--space-12); }
+  .karte h2, .foto h2 { font-size: var(--step-2); margin-block-end: var(--space-4); }
+
+  .karte .intro-k { max-inline-size: var(--measure); margin-block-end: var(--space-4); }
+  .karte dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); border-block-start: var(--rule); max-inline-size: 60ch; }
+  .karte dt, .karte dd { padding-block: var(--space-2); border-block-end: var(--rule); margin: 0; }
+  .karte dd { font-family: var(--font-mono); font-size: var(--step-0); text-align: end; padding-inline-start: var(--space-4); overflow-wrap: anywhere; }
+  .karte .tel { display: contents; }
+  .karte .tel dt { font-weight: 600; }
+
+  .foto figure { max-inline-size: 60ch; }
+  .foto .frame { aspect-ratio: 3 / 2; display: grid; place-items: center; padding: var(--space-4); border: var(--rule); }
+  .foto figcaption { margin-block-start: var(--space-2); font-size: var(--step--1); }
+
+  footer { border-block-start: var(--rule); padding: var(--space-6) var(--gutter) var(--space-8); font-size: var(--step--1); }
+  footer p { max-inline-size: var(--measure); }
+  footer p + p { margin-block-start: var(--space-3); }
+
+  @media (min-width: 48rem) {
+    .page { grid-template-columns: 15rem minmax(0, 1fr); }
+    .cover { grid-row: 1 / span 2; }
+    .cover-in { position: sticky; top: 0; max-block-size: 100dvh; overflow-y: auto; padding: var(--space-8) var(--space-6); }
+    .cover .more summary { display: none; }
+    .cover .more dl { border-block-start: var(--rule); }
+    .cover dl { grid-template-columns: minmax(0, 1fr); }
+    .cover dt { padding-block-end: 0; border: 0; font-size: var(--step--1); }
+    .cover dd { padding-block-start: var(--space-1); }
+    footer { grid-column: 2; }
+    main { padding: var(--space-12) var(--space-8) var(--space-16); }
+    .intro, .book-head, .ledger > li:first-child { background: none; color: inherit; margin-inline: 0; padding-inline: 0; }
+    .intro { padding-block: 0; }
+    .book { margin-block-start: var(--space-8); }
+    .book-head { padding-block: 0 var(--space-3); }
+  }
+
+  @media (min-width: 90rem) {
+    .page { grid-template-columns: 17rem minmax(0, 1fr) 20rem; }
+    main { grid-column: 2; display: contents; }
+    .main-col { grid-column: 2; grid-row: 1; padding: var(--space-16) var(--space-12) var(--space-16) var(--space-12); }
+    .aside { grid-column: 3; grid-row: 1; margin: 0; padding: var(--space-16) var(--space-8) var(--space-16) 0; align-content: start; gap: var(--space-12); }
+    footer { grid-column: 2 / span 2; grid-row: 2; padding-inline: var(--space-12); }
+    .karte dl, .foto figure { max-inline-size: none; }
+    .karte dl { grid-template-columns: 1fr max-content; }
+    .karte dd { padding-block: var(--space-3); white-space: nowrap; overflow-wrap: normal; font-size: var(--step--1); }
+  }
+}
+
+@layer components {
+  .seats { display: flex; align-items: center; gap: var(--space-2); }
+  .seats .seats-label { margin-inline-end: var(--space-2); }
+  .seats button { inline-size: 44px; block-size: 44px; display: grid; place-items: center; font-family: var(--font-mono); font-size: var(--step-1); line-height: 1; transition: border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+  .seats button:hover { border-color: var(--color-accent); }
+  .seats button:active { transform: translateY(1px); }
+  .seats button[disabled] { opacity: 0.4; cursor: default; }
+  .seats output { font-family: var(--font-mono); font-size: var(--step-2); min-inline-size: 2ch; text-align: center; }
+
+  /* twelve ruled writing lines: the whole row is the link, each row carries its own entry, one ochre baseline rule under each */
+  .ledger { list-style: none; padding: 0; }
+  .ledger > li + li { margin-block-start: 8px; }
+  .ledger .row {
+    position: relative;
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-areas: "z entry";
+    column-gap: var(--space-3);
+    align-items: baseline;
+    min-block-size: 36px;
+    padding-block: var(--space-2);
+    text-decoration: none;
+    color: inherit;
+  }
+  .ledger .z { grid-area: z; font-family: var(--font-mono); font-size: var(--step--1); white-space: nowrap; }
+  .ledger .entry { grid-area: entry; }
+  .ledger .pos { font-weight: 600; }
+  .ledger .row::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: 0; block-size: 1.5px; background: var(--color-accent); mix-blend-mode: multiply; }
+  .ledger > li:first-child .row::after { mix-blend-mode: normal; }
+  .ledger .row:hover::after { background: var(--color-accent-hover); }
+  .ledger .row:active { transform: translateY(1px); }
+  .ledger .row:active::after { background: var(--color-accent-active); }
+
+  /* line 1 is being written on now: the one action on the page, a filled block in ink 2 at 60% */
+  .ledger > li:first-child .row { grid-template-areas: "z entry" "act act"; row-gap: var(--space-2); padding-block: var(--space-2) var(--space-3); }
+  .ledger .act {
+    grid-area: act;
+    display: flex; align-items: center; justify-content: center;
+    min-block-size: 44px;
+    padding-inline: var(--space-4);
+    background: var(--ink2-tint);
+    color: var(--color-text);
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+  .ledger .row:hover .act { background: var(--ink2-tint-hover); }
+
+  .note { margin-block-start: var(--space-6); max-inline-size: var(--measure); }
+  .note p + p { margin-block-start: var(--space-3); }
+  .note .en { font-size: var(--step--1); }
+
+  @media (min-width: 48rem) {
+    .ledger .row { column-gap: var(--space-4); padding-block: var(--space-3); }
+    .ledger .z { min-inline-size: 9ch; }
+    .ledger > li:first-child .row {
+      grid-template-columns: max-content minmax(0, 1fr) max-content;
+      grid-template-areas: "z entry act";
+      align-items: center;
+      padding-block: var(--space-2);
+    }
+    .ledger .act { justify-self: end; }
+    .ledger > li:first-child .row::after { mix-blend-mode: multiply; }
+  }
+}
+
+@layer motion {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes register {
+      from { translate: 4px -3px; opacity: 0.6; }
+      to { translate: 0 0; opacity: 1; }
+    }
+    .ledger .row::after { animation: register 360ms var(--ease-out) both; }
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<div class="page">
+
+<header class="cover" id="kontakt">
+<div class="cover-in">
+  <p class="mark mono">Zeile 12/12</p>
+  <p class="name placeholder">[PLACEHOLDER: Name der Izakaya]</p>
+  <p class="what">Izakaya in Berlin Kreuzberg. Zwölf Plätze an einem Tresen, der Koch arbeitet vor Ihnen.</p>
+  <dl>
+    <dt>Eröffnung</dt>
+    <dd>März <span class="placeholder">[PLACEHOLDER: opening date]</span></dd>
+  </dl>
+  <details class="more" id="more">
+  <summary>Öffnungszeiten, Adresse, Telefon</summary>
+  <dl>
+    <dt>Öffnungszeiten</dt>
+    <dd><span class="placeholder">[PLACEHOLDER: Öffnungstage und Uhrzeiten]</span></dd>
+    <dt>Adresse</dt>
+    <dd><span class="placeholder">[PLACEHOLDER: Straße und Hausnummer, 10997 Berlin]</span></dd>
+    <dt>Telefon</dt>
+    <dd><span class="placeholder">[PLACEHOLDER: Telefonnummer]</span></dd>
+  </dl>
+  </details>
+</div>
+</header>
+
+<main id="main" tabindex="-1">
+<div class="main-col">
+  <section class="intro" aria-labelledby="h1">
+    <h1 id="h1">Zwölf Plätze<br>an einem Tresen<br>in Kreuzberg,<br>ab März.</h1>
+    <p class="lede">Jede Zeile in diesem Buch steht für einen Platz am Tresen. Wählen Sie eine, wir antworten mit der Bestätigung.</p>
+  </section>
+
+  <section class="book" id="buch" aria-labelledby="h-buch">
+    <div class="book-head">
+      <h2 id="h-buch">Das Buch: zwölf Zeilen</h2>
+      <div class="seats" role="group" aria-labelledby="seats-label">
+        <span class="seats-label" id="seats-label">Personen</span>
+        <button type="button" id="seats-less" aria-label="Eine Person weniger">-</button>
+        <output id="seats-count" for="seats-less seats-more" aria-live="polite">2</output>
+        <button type="button" id="seats-more" aria-label="Eine Person mehr">+</button>
+      </div>
+      <p class="how-line">Personenzahl einstellen, eine Zeile antippen, in der Mail Datum, Namen und Telefonnummer ergänzen und absenden; reserviert ist der Platz erst mit unserer Antwort.</p>
+    </div>
+
+    <ol class="ledger" id="ledger">
+      <li><a class="row" href="mailto:?subject=Reservierung%3A%202%20Personen%2C%20Zeile%201%2F12%2C%20Ecke%20links&amp;body=Datum%3A%20%0AName%3A%20%0APersonen%3A%202%0ATelefon%3A%20%0A%0AZeile%201%2F12%2C%20Ecke%20links.%20Wir%20best%C3%A4tigen%20per%20Antwort." data-zeile="1" data-pos="Ecke links"><span class="z">Zeile 1,</span><span class="entry"><span class="pos">Ecke links,</span> <span class="n">2</span> <span class="np">Personen</span></span><span class="act"><span>Anfragen für <span class="n">2</span> <span class="np">Personen</span></span></span></a></li>
+      <li><a class="row" href="mailto:?subject=Reservierung%3A%202%20Personen%2C%20Zeile%202%2F12%2C%20links%2C%20zweiter%20Hocker&amp;body=Datum%3A%20%0AName%3A%20%0APersonen%3A%202%0ATelefon%3A%20%0A%0AZeile%202%2F12%2C%20links%2C%20zweiter%20Hocker.%20Wir%20best%C3%A4tigen%20per%20Antwort." data-zeile="2" data-pos="links, zweiter Hocker"><span class="z">Zeile 2,</span><span class="entry"><span class="pos">links, zweiter Hocker,</span> <span class="n">2</span> <span class="np">Personen</span></span></a></li>
+      <li><a class="row" href="mailto:?subject=Reservierung%3A%202%20Personen%2C%20Zeile%203%2F12%2C%20vor%20dem%20Grill%2C%20links&amp;body=Datum%3A%20%0AName%3A%20%0APersonen%3A%202%0ATelefon%3A%20%0A%0AZeile%203%2F12%2C%20vor%20dem%20Grill%2C%20links.%20Wir%20best%C3%A4tigen%20per%20Antwort." data-zeile="3" data-pos="vor dem Grill, links"><span class="z">Zeile 3,</span><span class="entry"><span class="pos">vor dem Grill, links,</span> <span class="n">2</span> <span class="np">Personen</span></span></a></li>
+      <li><a class="row" href="mailto:?subject=Reservierung%3A%202%20Personen%2C%20Zeile%204%2F12%2C%20vor%20dem%20Grill&amp;body=Datum%3A%20%0AName%3A%20%0APersonen%3A%202%0ATelefon%3A%20%0A%0AZeile%204%2F12%2C%20vor%20dem%20Grill.%20Wir%20best%C3%A4tigen%20per%20Antwort." data-zeile="4" data-pos="vor dem Grill"><span class="z">Zeile 4,</span><span class="entry"><span class="pos">vor dem Grill,</span> <span class="n">2</span> <span class="np">Personen</span></span></a></li>
+      <li><a class="row" href="mailto:?subject=Reservierung%3A%202%20Personen%2C%20Zeile%205%2F12%2C%20vor%20dem%20Grill%2C%20rechts&amp;body=Datum%3A%20%0AName%3A%20%0APersonen%3A%202%0ATelefon%3A%20%0A%0AZeile%205%2F12%2C%20vor%20dem%20Grill%2C%20rechts.%20Wir%20best%C3%A4tigen%20per%20Antwort." data-zeile="5" data-pos="vor dem Grill, rechts"><span class="z">Zeile 5,</span><span class="entry"><span class="pos">vor dem Grill, rechts,</span> <span class="n">2</span> <span class="np">Personen</span></span></a></li>
+      <li><a class="row" href="mailto:?subject=Reservierung%3A%202%20Personen%2C%20Zeile%206%2F12%2C%20Mitte%2C%20links&amp;body=Datum%3A%20%0AName%3A%20%0APersonen%3A%202%0ATelefon%3A%20%0A%0AZeile%206%2F12%2C%20Mitte%2C%20links.%20Wir%20best%C3%A4tigen%20per%20Antwort." data-zeile="6" data-pos="Mitte, links"><span class="z">Zeile 6,</span><span class="entry"><span class="pos">Mitte, links,</span> <span class="n">2</span> <span class="np">Personen</span></span></a></li>
+      <li><a class="row" href="mailto:?subject=Reservierung%3A%202%20Personen%2C%20Zeile%207%2F12%2C%20Mitte%2C%20rechts&amp;body=Datum%3A%20%0AName%3A%20%0APersonen%3A%202%0ATelefon%3A%20%0A%0AZeile%207%2F12%2C%20Mitte%2C%20rechts.%20Wir%20best%C3%A4tigen%20per%20Antwort." data-zeile="7" data-pos="Mitte, rechts"><span class="z">Zeile 7,</span><span class="entry"><span class="pos">Mitte, rechts,</span> <span class="n">2</span> <span class="np">Personen</span></span></a></li>
+      <li><a class="row" href="mailto:?subject=Reservierung%3A%202%20Personen%2C%20Zeile%208%2F12%2C%20vor%20dem%20Schneidbrett&amp;body=Datum%3A%20%0AName%3A%20%0APersonen%3A%202%0ATelefon%3A%20%0A%0AZeile%208%2F12%2C%20vor%20dem%20Schneidbrett.%20Wir%20best%C3%A4tigen%20per%20Antwort." data-zeile="8" data-pos="vor dem Schneidbrett"><span class="z">Zeile 8,</span><span class="entry"><span class="pos">vor dem Schneidbrett,</span> <span class="n">2</span> <span class="np">Personen</span></span></a></li>
+      <li><a class="row" href="mailto:?subject=Reservierung%3A%202%20Personen%2C%20Zeile%209%2F12%2C%20vor%20der%20Fritteuse&amp;body=Datum%3A%20%0AName%3A%20%0APersonen%3A%202%0ATelefon%3A%20%0A%0AZeile%209%2F12%2C%20vor%20der%20Fritteuse.%20Wir%20best%C3%A4tigen%20per%20Antwort." data-zeile="9" data-pos="vor der Fritteuse"><span class="z">Zeile 9,</span><span class="entry"><span class="pos">vor der Fritteuse,</span> <span class="n">2</span> <span class="np">Personen</span></span></a></li>
+      <li><a class="row" href="mailto:?subject=Reservierung%3A%202%20Personen%2C%20Zeile%2010%2F12%2C%20am%20Durchgang&amp;body=Datum%3A%20%0AName%3A%20%0APersonen%3A%202%0ATelefon%3A%20%0A%0AZeile%2010%2F12%2C%20am%20Durchgang.%20Wir%20best%C3%A4tigen%20per%20Antwort." data-zeile="10" data-pos="am Durchgang"><span class="z">Zeile 10,</span><span class="entry"><span class="pos">am Durchgang,</span> <span class="n">2</span> <span class="np">Personen</span></span></a></li>
+      <li><a class="row" href="mailto:?subject=Reservierung%3A%202%20Personen%2C%20Zeile%2011%2F12%2C%20rechts%2C%20vorletzter%20Hocker&amp;body=Datum%3A%20%0AName%3A%20%0APersonen%3A%202%0ATelefon%3A%20%0A%0AZeile%2011%2F12%2C%20rechts%2C%20vorletzter%20Hocker.%20Wir%20best%C3%A4tigen%20per%20Antwort." data-zeile="11" data-pos="rechts, vorletzter Hocker"><span class="z">Zeile 11,</span><span class="entry"><span class="pos">rechts, vorletzter Hocker,</span> <span class="n">2</span> <span class="np">Personen</span></span></a></li>
+      <li><a class="row" href="mailto:?subject=Reservierung%3A%202%20Personen%2C%20Zeile%2012%2F12%2C%20Ecke%20rechts&amp;body=Datum%3A%20%0AName%3A%20%0APersonen%3A%202%0ATelefon%3A%20%0A%0AZeile%2012%2F12%2C%20Ecke%20rechts.%20Wir%20best%C3%A4tigen%20per%20Antwort." data-zeile="12" data-pos="Ecke rechts"><span class="z">Zeile 12,</span><span class="entry"><span class="pos">Ecke rechts,</span> <span class="n">2</span> <span class="np">Personen</span></span></a></li>
+    </ol>
+
+    <div class="note">
+      <p>Wir bestätigen per Antwort. Die Zeilen zeigen nicht an, ob ein Platz frei ist. Das Buch liegt bei uns an der Kasse, dort sehen wir nach und schreiben zurück. Ohne Antwort von uns gibt es keine Reservierung.</p>
+      <p class="en" lang="en">Twelve counter seats, opening in March. To book, tap a line and send the prefilled e-mail. We confirm by reply.</p>
+      <p>Anfragen gehen an <span class="placeholder">[PLACEHOLDER: reservation e-mail address]</span>. Solange die Adresse fehlt, öffnet jede Zeile eine Mail ohne Empfänger.</p>
+    </div>
+  </section>
+</div>
+
+<div class="aside">
+  <section class="karte" aria-labelledby="h-karte">
+    <h2 id="h-karte">Was auf den Tresen kommt</h2>
+    <p class="intro-k">Kleine Teller zum Teilen, zubereitet am Tresen vor Ihnen. Preise stehen hier, sobald die Karte steht.</p>
+    <dl>
+      <dt>Edamame</dt><dd><span class="placeholder">[PLACEHOLDER: Preis]</span></dd>
+      <dt>Yakitori</dt><dd><span class="placeholder">[PLACEHOLDER: Preis]</span></dd>
+      <dt>Karaage</dt><dd><span class="placeholder">[PLACEHOLDER: Preis]</span></dd>
+      <dt>Agedashi Tofu</dt><dd><span class="placeholder">[PLACEHOLDER: Preis]</span></dd>
+      <dt>Tsukemono</dt><dd><span class="placeholder">[PLACEHOLDER: Preis]</span></dd>
+      <dt>Onigiri</dt><dd><span class="placeholder">[PLACEHOLDER: Preis]</span></dd>
+      <dt>Sake</dt><dd><span class="placeholder">[PLACEHOLDER: Preis]</span></dd>
+      <dt>Highball</dt><dd><span class="placeholder">[PLACEHOLDER: Preis]</span></dd>
+      <div class="tel">
+        <dt>Telefon</dt><dd><a href="#kontakt"><span class="placeholder">[PLACEHOLDER: Telefon]</span></a></dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="foto" aria-labelledby="h-foto">
+    <h2 id="h-foto">Der Tresen vor der Öffnung</h2>
+    <figure>
+      <div class="frame"><p class="placeholder">[PLACEHOLDER: Foto, der Tresen vor der Öffnung, leer, 2400px quer]</p></div>
+      <figcaption>Zwölf Hocker, ein Tresen, noch niemand da. Das einzige Bild auf dieser Seite.</figcaption>
+    </figure>
+  </section>
+</div>
+</main>
+
+<footer>
+  <p><span class="placeholder">[PLACEHOLDER: Name der Izakaya]</span>, Berlin Kreuzberg, Eröffnung im März. <span class="placeholder">[PLACEHOLDER: Straße und Hausnummer, 10997 Berlin]</span>.</p>
+  <p>Gesetzt in IBM Plex, gedruckt in zwei Farben, eine Seite. <span class="mono">Zeile 12/12</span> ist die letzte Zeile im Buch. <span class="placeholder">[PLACEHOLDER: Impressum, Betreiberangaben]</span></p>
+</footer>
+
+</div>
+<script>
+(function () {
+  var more = document.getElementById('more');
+  var mq = window.matchMedia('(min-width: 48rem)');
+  function sync() { if (more) more.open = mq.matches || more.open; }
+  sync();
+  mq.addEventListener('change', sync);
+})();
+(function () {
+  var less = document.getElementById('seats-less');
+  var more = document.getElementById('seats-more');
+  var out = document.getElementById('seats-count');
+  var rows = document.querySelectorAll('#ledger a.row');
+  if (!less || !more || !out) return;
+  var count = 2;
+
+  function render() {
+    out.textContent = String(count);
+    less.disabled = count <= 1;
+    more.disabled = count >= 12;
+    for (var i = 0; i < rows.length; i++) {
+      var a = rows[i];
+      var zeile = a.getAttribute('data-zeile');
+      var pos = a.getAttribute('data-pos');
+      var pers = count === 1 ? '1 Person' : count + ' Personen';
+      var stamp = 'Zeile ' + zeile + '/12, ' + pos;
+      var subject = 'Reservierung: ' + pers + ', ' + stamp;
+      var body = 'Datum: \nName: \nPersonen: ' + count + '\nTelefon: \n\n' + stamp + '. Wir bestätigen per Antwort.';
+      a.setAttribute('href', 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body));
+      var ns = a.querySelectorAll('.n'); for (var j = 0; j < ns.length; j++) ns[j].textContent = String(count);
+      var nps = a.querySelectorAll('.np'); for (var k = 0; k < nps.length; k++) nps[k].textContent = count === 1 ? 'Person' : 'Personen';
+    }
+  }
+  less.addEventListener('click', function () { if (count > 1) { count--; render(); } });
+  more.addEventListener('click', function () { if (count < 12) { count++; render(); } });
+  render();
+})();
+</script>
+</body>
+</html>

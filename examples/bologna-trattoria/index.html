@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trattoria a Bologna, stessa cucina dal 1978</title>
+<meta name="description" content="Trattoria di famiglia a Bologna, stessa cucina dal 1978. La pagina legge l'ora e dice cosa c'è sul fuoco e quando rispondiamo al telefono. Niente consegne.">
+<meta name="theme-color" content="#eeeee8">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Trattoria a Bologna, stessa cucina dal 1978">
+<meta property="og:description" content="La pagina legge l'ora di Bologna e dice cosa c'è sul fuoco e quando rispondiamo al telefono. Si prenota solo per telefono, niente consegne.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14.5' fill='%23eeeee8' stroke='%231b1a17' stroke-width='2'/%3E%3Cpath d='M16 16L13 21.2' stroke='%231b1a17' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M16 16L23.8 11.5' stroke='%231b1a17' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M16 16L16 5' stroke='%23b5261c' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&amp;family=Source+Sans+3:wght@400;600&amp;display=swap">
+<style>
+/* tokens: palette.mjs (surface #EEEEE8, text #1B1A17, primary #1B1A17, accent #B5261C) and type_scale.mjs --ratio 1.333 */
+@supports not (color: oklch(0% 0 0)) {
+  :root {
+    --color-surface: #eeeee8;
+    --color-surface-border: #bebebc;
+    --color-surface-hover: #dadad4;
+    --color-text: #1b1a17;
+    --color-text-muted: #5c5c5a;
+    --color-primary: #1b1a17;
+    --color-accent: #b5261c;
+    --color-accent-hover: #a00402;
+  }
+}
+:root {
+  --color-surface: oklch(94.7% 0.008 106.6);
+  --color-surface-border: oklch(80.0% 0.002 106.6);
+  --color-surface-hover: oklch(88.7% 0.008 106.6);
+  --color-text: oklch(21.8% 0.006 91.6);
+  --color-text-muted: oklch(47.3% 0.002 91.6);
+  --color-primary: oklch(21.8% 0.006 91.6);
+  --color-accent: oklch(50.5% 0.180 29.2);
+  --color-accent-hover: oklch(44.5% 0.180 29.2);
+
+  --step-0: 1rem;
+  --step-1: clamp(1.266rem, 1.241rem + 0.102vw, 1.333rem);
+  --step-2: clamp(1.603rem, 1.538rem + 0.266vw, 1.777rem);
+  --step-3: clamp(2.029rem, 1.903rem + 0.517vw, 2.369rem);
+  --step-4: clamp(2.569rem, 2.35rem + 0.897vw, 3.158rem);
+  --step-5: clamp(3.252rem, 2.896rem + 1.458vw, 4.209rem);
+  --step-6: clamp(4.117rem, 3.563rem + 2.274vw, 5.61rem);
+  --giant: clamp(5rem, 2rem + 20vw, 20rem);
+  --leading-tight: 1.1;
+  --leading-body: 1.5;
+  --measure: 65ch;
+
+  --space-1: clamp(0.25rem, 0.24rem + 0.05vw, 0.3rem);
+  --space-2: clamp(0.5rem, 0.47rem + 0.1vw, 0.6rem);
+  --space-3: clamp(0.75rem, 0.71rem + 0.15vw, 0.9rem);
+  --space-4: clamp(1rem, 0.95rem + 0.2vw, 1.2rem);
+  --space-6: clamp(1.5rem, 1.4rem + 0.35vw, 1.85rem);
+  --space-8: clamp(2rem, 1.85rem + 0.55vw, 2.6rem);
+  --space-12: clamp(3rem, 2.7rem + 0.9vw, 4rem);
+  --space-16: clamp(4rem, 3.5rem + 1.5vw, 5.6rem);
+  --pad: clamp(1.25rem, 0.5rem + 3vw, 4rem);
+
+  --font-display: "Bodoni Moda", Didot, "Bodoni 72", Georgia, serif;
+  --font-body: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--color-surface); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: var(--leading-body);
+  font-optical-sizing: auto;
+}
+h1, h2, h3, p, dl, dd, figure { margin: 0; }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; text-decoration-color: var(--color-text-muted); transition: text-decoration-color 150ms ease-out; }
+a:hover { text-decoration-color: var(--color-text); text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--color-text); outline-offset: 3px; }
+:focus:not(:focus-visible) { outline: none; }
+
+.skip { position: absolute; inset-inline-start: var(--pad); top: 0; translate: 0 -200%; padding: var(--space-2) var(--space-3); background: var(--color-text); color: var(--color-surface); z-index: 2; }
+.skip:focus-visible { translate: 0 0.5rem; }
+
+.placeholder { outline: 1.5px dashed currentColor; outline-offset: 3px; padding: 0 0.25em; font: inherit; overflow-wrap: break-word; }
+
+/* masthead */
+.masthead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2) var(--space-6); padding: var(--space-4) var(--pad); border-block-end: 1px solid var(--color-surface-border); font-size: var(--step-0); }
+.masthead .name { font-weight: 600; font-size: var(--step-1); line-height: 1.3; }
+.masthead .place { color: var(--color-text); }
+
+/* hero */
+.oggi { padding: var(--space-8) var(--pad) var(--space-12); }
+.oggi h1 { font-family: var(--font-display); font-weight: 700; line-height: 1; }
+.oggi .giant { display: block; font-size: var(--giant); line-height: 0.82; letter-spacing: -0.035em; text-transform: uppercase; margin-inline-start: -0.04em; }
+.oggi .data { display: block; font-family: var(--font-body); font-weight: 400; font-size: var(--step-2); line-height: 1.2; margin-block-start: var(--space-3); }
+.oggi-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-6) var(--space-8); margin-block-start: var(--space-8); }
+.clock { font-family: var(--font-display); font-weight: 500; font-size: 1.75rem; line-height: 1.2; text-wrap: pretty; }
+/* under 48rem: one clause per line, balanced, optional clauses hidden (round 3, 06) */
+.clock .cl { display: block; text-wrap: balance; }
+.clock .cl-opt { display: none; }
+.note { font-size: var(--step-0); color: var(--color-text); margin-block-start: var(--space-1); }
+
+/* phone block, the P09 graft */
+.phone { max-width: 28rem; }
+.phone .phone-label { font-size: var(--step-1); }
+.phone .phone-number { font-family: var(--font-display); font-weight: 600; font-size: 2.75rem; line-height: 1.1; min-height: 2.75rem; display: flex; align-items: center; margin-block: var(--space-2) var(--space-3); font-variant-numeric: tabular-nums; }
+.phone .phone-number .placeholder { font-family: var(--font-body); font-weight: 600; font-size: var(--step-1); line-height: 1.3; display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: var(--space-3); outline: none; border: 2px solid var(--color-text); }
+.phone.is-open .phone-number { color: var(--color-accent); }
+.phone .phone-state { font-weight: 600; }
+.phone.is-open .phone-state::before { content: "Il telefono squilla in sala. "; font-weight: 400; }
+.phone .phone-rule { color: var(--color-text); }
+
+/* the day row: a vertical chart under 48rem (round 3, 08 and 10), the horizontal row from 48rem */
+.day { grid-column: 1 / -1; }
+.day figcaption { font-size: var(--step-0); color: var(--color-text); margin-block-start: var(--space-3); }
+.day .note { display: block; margin-block-start: var(--space-1); }
+.lanes { --aw: 2.75rem; --lt: 2rem; --ch: 30rem; position: relative; display: grid; grid-template-columns: var(--aw) repeat(4, minmax(3.5rem, 1fr)); grid-template-rows: var(--lt) var(--ch); }
+.lane-row { display: contents; }
+.lane-label { grid-row: 1; font-size: var(--step-0); line-height: var(--lt); padding-inline: var(--space-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.lane { position: relative; grid-row: 2; border-inline-end: 1px solid var(--color-surface-border); background: repeating-linear-gradient(180deg, var(--color-surface-border) 0 1px, transparent 1px calc(100% / 24)); }
+.lane-row:nth-child(1) .lane-label, .lane-row:nth-child(1) .lane { grid-column: 2; }
+.lane-row:nth-child(2) .lane-label, .lane-row:nth-child(2) .lane { grid-column: 3; }
+.lane-row:nth-child(3) .lane-label, .lane-row:nth-child(3) .lane { grid-column: 4; }
+.lane-row:nth-child(4) .lane-label, .lane-row:nth-child(4) .lane { grid-column: 5; }
+.lane-row:nth-child(1) .lane { border-inline-start: 1px solid var(--color-surface-border); }
+.lane-row:nth-child(5) .lane-label { display: none; }
+.lane::before { content: ""; position: absolute; inset-inline: 0; top: calc(var(--hb, 12) / 24 * 100%); height: calc(100% / 24); background: var(--color-surface-hover); display: none; }
+.day.live .lane::before { display: block; }
+.bar { position: absolute; left: 25%; width: 50%; top: calc(var(--s) / 24 * 100%); height: calc((var(--e) - var(--s)) / 24 * 100%); background: var(--color-text); }
+.bar-ragu { --s: 7; --e: 22.5; }
+.bar-sfoglia { --s: 10; --e: 12; }
+.bar-pranzo { --s: 12.5; --e: 14.5; }
+.bar-cena { --s: 19.5; --e: 22.5; }
+.bar-tel-1 { --s: 10; --e: 12; }
+.bar-tel-2 { --s: 17; --e: 19; }
+.hours { position: relative; grid-row: 2; grid-column: 1; font-size: var(--step-0); line-height: 1; color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+.hours span { position: absolute; left: 0; top: var(--k); translate: 0 -50%; }
+.hours span:first-child { translate: 0 0; }
+.hours span:last-child { translate: 0 -100%; }
+.h0 { --k: 0%; } .h3 { --k: 12.5%; } .h6 { --k: 25%; } .h9 { --k: 37.5%; } .h12 { --k: 50%; } .h15 { --k: 62.5%; } .h18 { --k: 75%; } .h21 { --k: 87.5%; } .h24 { --k: 100%; }
+.now { position: absolute; left: var(--aw); right: 0; top: calc(var(--lt) + var(--ch) * var(--now, 12) / 24); height: 3px; margin-block-start: -1.5px; background: var(--color-accent); }
+.now-label { position: absolute; bottom: 100%; right: 0; margin-block-end: 2px; white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.5; padding-inline: var(--space-1); color: var(--color-text); background: var(--color-surface); }
+.day.early .now-label { bottom: auto; top: 100%; margin-block-end: 0; margin-block-start: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .day.live .now { animation: needle-x 400ms ease-out both; transform-origin: left; }
+  @keyframes needle-x { from { opacity: 0; transform: scaleX(0.4); } to { opacity: 1; transform: none; } }
+  @keyframes needle-y { from { opacity: 0; transform: scaleY(0.4); } to { opacity: 1; transform: none; } }
+}
+
+/* sections */
+.sec { padding-inline: var(--pad); border-block-start: 1px solid var(--color-surface-border); }
+.sec h2 { font-family: var(--font-display); font-weight: 500; font-size: var(--step-3); line-height: var(--leading-tight); letter-spacing: -0.01em; margin-block-end: var(--space-6); text-wrap: balance; }
+.sec .body > p { max-width: var(--measure); }
+.sec .body > p + p { margin-block-start: var(--space-4); }
+.sec-giornata { padding-block: var(--space-8); }
+.sec-cucina { padding-block: var(--space-12); }
+.sec-prenotare { padding-block: var(--space-16); }
+.sec-dove { padding-block: var(--space-8); }
+.orari { font-weight: 600; }
+.en { color: var(--color-text); margin-block-start: var(--space-6) !important; }
+
+/* table of the day */
+table { width: 100%; border-collapse: collapse; max-width: 60rem; }
+caption { text-align: left; font-size: var(--step-0); padding-block-end: var(--space-3); color: var(--color-text); }
+th, td { text-align: left; vertical-align: top; padding: var(--space-3) var(--space-4) var(--space-3) 0; border-block-end: 1px solid var(--color-surface-border); }
+thead th { font-weight: 600; border-block-end-width: 2px; border-block-end-color: var(--color-text); }
+tbody th { font-weight: 400; font-variant-numeric: tabular-nums; white-space: nowrap; width: 6rem; }
+tbody tr[aria-current] th, tbody tr[aria-current] td { font-weight: 600; }
+.adesso { display: block; font-weight: 600; color: var(--color-text); }
+
+/* dishes */
+.dishes { display: grid; grid-template-columns: 1fr; gap: 0 var(--space-8); max-width: 66rem; }
+.dish { padding-block: var(--space-3); border-block-end: 1px solid var(--color-surface-border); }
+.dish dt { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); font-weight: 600; font-size: var(--step-1); line-height: 1.25; }
+.dish .segno { flex: none; font-weight: 400; font-size: var(--step-0); line-height: 1.5; color: var(--color-text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dish .segno .adesso-piatto { font-weight: 600; color: var(--color-accent); margin-inline-start: 0.4em; }
+.dish dd { margin-block-start: var(--space-1); max-width: 48ch; }
+.dish .ora { font-variant-numeric: tabular-nums; }
+.dish:hover .ora { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.15em; }
+.prices { margin-block-start: var(--space-6); max-width: var(--measure); }
+
+/* colophon */
+.colophon { padding: var(--space-6) var(--pad) var(--space-12); border-block-start: 1px solid var(--color-surface-border); color: var(--color-text); }
+.colophon p { max-width: var(--measure); font-size: var(--step-0); }
+.colophon p + p { margin-block-start: var(--space-3); }
+
+@media (min-width: 48rem) {
+  .oggi-grid { grid-template-columns: 1fr 1fr; grid-template-areas: "clock phone" "day day"; align-items: start; }
+  .clock { grid-area: clock; }
+  .phone { grid-area: phone; justify-self: end; }
+  .day { grid-area: day; margin-block-start: var(--space-6); }
+  .dishes { grid-template-columns: 1fr 1fr; }
+  .clock { font-size: var(--step-3); max-width: 30ch; }
+  .clock .cl, .clock .cl-opt { display: inline; }
+  /* the horizontal row */
+  .lanes { --lw: 7rem; grid-template-columns: var(--lw) 1fr; grid-template-rows: auto; padding-block-start: 1.75rem; }
+  .lanes .lane-row .lane-label { grid-row: auto; grid-column: 1; display: block; line-height: 2rem; padding-inline: 0 var(--space-2); white-space: normal; overflow: visible; }
+  .lanes .lane-row .lane { grid-row: auto; grid-column: 2; height: 2rem; border-inline: 0; border-block-end: 1px solid var(--color-surface-border); background: repeating-linear-gradient(90deg, var(--color-surface-border) 0 1px, transparent 1px calc(100% / 24)); }
+  .lanes .lane-row:first-child .lane { border-block-start: 1px solid var(--color-surface-border); }
+  .lanes .lane::before { inset-inline: auto; top: 0; bottom: 0; height: auto; left: calc(var(--hb, 12) / 24 * 100%); width: calc(100% / 24); }
+  .lanes .bar { top: 0.5rem; bottom: 0.5rem; height: auto; left: calc(var(--s) / 24 * 100%); width: calc((var(--e) - var(--s)) / 24 * 100%); }
+  .lanes .hours { grid-row: auto; grid-column: 2; height: 2rem; line-height: var(--leading-body); }
+  .lanes .hours span { top: 0.375rem; left: var(--k); translate: -50% 0; }
+  .lanes .hours span:first-child { translate: 0 0; }
+  .lanes .hours span:last-child { translate: -100% 0; }
+  .lanes .now { top: 1.75rem; bottom: 2rem; right: auto; height: auto; margin-block-start: 0; left: calc(var(--lw) + (100% - var(--lw)) * var(--now, 12) / 24); width: 3px; margin-inline-start: -1.5px; }
+  .lanes .now-label { right: auto; left: 0; background: none; padding-inline: var(--space-1) 0; }
+  .day.early .lanes .now-label { bottom: 100%; top: auto; margin-block-start: 0; margin-block-end: 2px; }
+  .day.late .lanes .now-label { left: auto; right: 0; padding-inline: 0 var(--space-1); }
+  @media (prefers-reduced-motion: no-preference) {
+    .day.live .lanes .now { animation-name: needle-y; transform-origin: top; }
+  }
+}
+
+@media (min-width: 80rem) {
+  .oggi h1 { display: flex; align-items: baseline; gap: var(--space-8); }
+  .oggi .data { margin-block-start: 0; font-size: var(--step-2); }
+  .oggi-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-areas: "clock clock clock clock clock clock clock . phone phone phone phone" "day day day day day day day day day day day day"; }
+  .clock { max-width: 34rem; }
+  .phone { justify-self: stretch; max-width: none; }
+  .phone .phone-rule { display: none; }
+  .sec { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); }
+  .sec h2 { grid-column: 1 / span 3; margin-block-end: 0; }
+  .sec .body { grid-column: 4 / -1; }
+  .colophon { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); }
+  .colophon p { grid-column: 4 / -1; }
+  .colophon p + p { margin-block-start: var(--space-3); }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Vai al contenuto</a>
+
+<header class="masthead">
+  <p class="name">Trattoria <span class="placeholder">[PLACEHOLDER: nome della famiglia]</span></p>
+  <p class="place">Bologna, stessa cucina dal 1978</p>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="oggi" id="oggi">
+    <h1><span class="giant">Oggi</span><span class="data" id="data">a Bologna, in cucina dal 1978</span></h1>
+
+    <div class="oggi-grid">
+      <p class="clock" id="clock" aria-live="polite">La cucina fa la stessa giornata dal 1978: il ragù va sul fuoco alle 7, la sfoglia si tira alle 10, si pranza dalle 12:30 e si cena dalle 19:30.</p>
+
+      <div class="phone" id="phone">
+        <p class="phone-label">Per prenotare si telefona.</p>
+        <p class="phone-number"><span class="placeholder">[PLACEHOLDER: telefono]</span></p>
+        <p class="phone-state" id="phone-state">Rispondiamo dalle 10 alle 12 e dalle 17 alle 19.</p>
+        <p class="phone-rule">Niente consegne, niente prenotazioni online.</p>
+      </div>
+
+      <figure class="day" id="day">
+        <div class="lanes">
+          <div class="lane-row"><span class="lane-label">Ragù</span><div class="lane"><span class="bar bar-ragu"></span></div></div>
+          <div class="lane-row"><span class="lane-label">Sfoglia</span><div class="lane"><span class="bar bar-sfoglia"></span></div></div>
+          <div class="lane-row"><span class="lane-label">Sala</span><div class="lane"><span class="bar bar-pranzo"></span><span class="bar bar-cena"></span></div></div>
+          <div class="lane-row"><span class="lane-label">Telefono</span><div class="lane"><span class="bar bar-tel-1"></span><span class="bar bar-tel-2"></span></div></div>
+          <div class="lane-row"><span class="lane-label"></span><div class="hours"><span class="h0">0</span><span class="h3">3</span><span class="h6">6</span><span class="h9">9</span><span class="h12">12</span><span class="h15">15</span><span class="h18">18</span><span class="h21">21</span><span class="h24">24</span></div></div>
+          <div class="now" id="now" hidden><span class="now-label">adesso <span id="now-time"></span></span></div>
+        </div>
+        <figcaption>La giornata della cucina, dalle 0 alle 24. Ogni tacca è un'ora. <span class="note">Orari da confermare con la famiglia.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec sec-giornata" id="giornata">
+    <h2>La giornata, ora per ora</h2>
+    <div class="body">
+      <table>
+        <caption>Gli stessi orari dal 1978, secondo il progetto di questa pagina. Da confermare con la famiglia prima di pubblicare.</caption>
+        <thead>
+          <tr><th scope="col">Ora</th><th scope="col">In cucina e al telefono</th></tr>
+        </thead>
+        <tbody>
+          <tr data-s="7" data-e="10"><th scope="row">7:00</th><td>Il ragù va sul fuoco e ci resta fino a fine cena.</td></tr>
+          <tr data-s="10" data-e="12"><th scope="row">10:00</th><td>Si tira la sfoglia. Al telefono si risponde fino alle 12.</td></tr>
+          <tr data-s="12" data-e="12.5"><th scope="row">12:00</th><td>Il telefono smette di rispondere: la sala si prepara.</td></tr>
+          <tr data-s="12.5" data-e="14.5"><th scope="row">12:30</th><td>Pranzo, fino alle 14:30.</td></tr>
+          <tr data-s="14.5" data-e="17"><th scope="row">14:30</th><td>Chiude il pranzo. Il ragù resta sul fuoco per la sera.</td></tr>
+          <tr data-s="17" data-e="19"><th scope="row">17:00</th><td>Al telefono si risponde fino alle 19.</td></tr>
+          <tr data-s="19" data-e="19.5"><th scope="row">19:00</th><td>Il telefono smette di rispondere: la sala si prepara.</td></tr>
+          <tr data-s="19.5" data-e="22.5"><th scope="row">19:30</th><td>Cena, fino alle 22:30.</td></tr>
+          <tr data-s="22.5" data-e="31"><th scope="row">22:30</th><td>Si spegne il fuoco. Domani alle 7 il ragù torna sulla fiamma.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec sec-cucina" id="cucina">
+    <h2>In cucina</h2>
+    <div class="body">
+      <dl class="dishes">
+        <div class="dish" data-s="7" data-e="22.5"><dt><span>Tagliatelle al ragù</span><span class="segno">dalle 7</span></dt><dd>La sfoglia si tira alle <span class="ora">10</span>; il ragù è sul fuoco dalle <span class="ora">7</span>.</dd></div>
+        <div class="dish" data-s="10" data-e="22.5"><dt><span>Tortellini in brodo</span><span class="segno">dalle 10</span></dt><dd>Si chiudono a mano la mattina, dopo la sfoglia delle <span class="ora">10</span>; il brodo va avanti tutta la giornata.</dd></div>
+        <div class="dish" data-s="10" data-e="22.5"><dt><span>Lasagne verdi al forno</span><span class="segno">dalle 10</span></dt><dd>Sfoglia verde, ragù e besciamella; entrano in forno prima del servizio delle <span class="ora">12:30</span> e di quello delle <span class="ora">19:30</span>.</dd></div>
+        <div class="dish" data-s="12.5" data-e="22.5"><dt><span>Passatelli in brodo</span><span class="segno">dalle 12:30</span></dt><dd>Pane, parmigiano e uova, passati al ferro nel momento in cui arriva l'ordine.</dd></div>
+        <div class="dish" data-s="12.5" data-e="22.5"><dt><span>Cotoletta alla bolognese</span><span class="segno">dalle 12:30</span></dt><dd>Impanata, con prosciutto e parmigiano, finita in padella con un mestolo del brodo del giorno.</dd></div>
+        <div class="dish" data-s="7" data-e="22.5"><dt><span>Bollito misto con salsa verde</span><span class="segno">dalle 7</span></dt><dd>In pentola dalla mattina, servito a pranzo dalle <span class="ora">12:30</span>.</dd></div>
+        <div class="dish" data-s="7" data-e="22.5"><dt><span>Friggione</span><span class="segno">dalle 7</span></dt><dd>Cipolle e pomodoro, cotti piano per ore accanto al ragù.</dd></div>
+        <div class="dish" data-s="10" data-e="22.5"><dt><span>Zuppa inglese</span><span class="segno">dalle 10</span></dt><dd>Pan di Spagna, alchermes e crema, montata la mattina per la sera.</dd></div>
+      </dl>
+      <p class="prices">La carta segue le stagioni e cambia poco. Prezzi: <span class="placeholder">[PLACEHOLDER: listino prezzi]</span>.</p>
+    </div>
+  </section>
+
+  <section class="sec sec-prenotare" id="prenotare">
+    <h2>Si prenota per telefono</h2>
+    <div class="body">
+      <p class="orari">Rispondiamo dalle 10 alle 12 e dalle 17 alle 19.</p>
+      <p>Fuori da questi orari il telefono suona in una cucina che sta lavorando, e nessuno lo sente.</p>
+      <p>Non facciamo consegne e non prendiamo prenotazioni online. Chi chiama parla con uno di noi e sa subito se c'è posto.</p>
+      <p>Giorno di chiusura: <span class="placeholder">[PLACEHOLDER: giorno di chiusura settimanale]</span>.</p>
+      <p class="en" lang="en">Call to book a table. The phone is answered from 10 to 12 and from 17 to 19, Bologna time. There is no delivery and no online booking.</p>
+    </div>
+  </section>
+
+  <section class="sec sec-dove" id="dove">
+    <h2>Dove siamo</h2>
+    <div class="body">
+      <p>A Bologna, nello stesso locale dal 1978.</p>
+      <p><span class="placeholder">[PLACEHOLDER: indirizzo completo]</span></p>
+    </div>
+  </section>
+</main>
+
+<footer class="colophon">
+  <p>Trattoria <span class="placeholder">[PLACEHOLDER: nome della famiglia]</span>, Bologna, stessa cucina dal 1978. <span class="placeholder">[PLACEHOLDER: ragione sociale e partita IVA]</span>.</p>
+  <p>Questa pagina non usa cookie e non traccia nessuno. I caratteri Bodoni Moda e Source Sans 3 arrivano da Google Fonts; prima di pubblicare conviene ospitarli sul proprio server. L'orologio legge l'ora di Roma dal dispositivo di chi guarda e non manda niente a nessuno.</p>
+  <p>Senza JavaScript la pagina mostra la giornata intera.</p>
+  <p id="firma">La stessa giornata, ogni giorno.</p>
+</footer>
+
+<script>
+// ---------------------------------------------------------------------------
+// GIORNATA: ASSUNZIONE DEL PITCH, NON UN FATTO CONFERMATO.  [PLACEHOLDER]
+// Nessun orario qui sotto è stato confermato dalla famiglia: sono i valori
+// ipotizzati nel progetto. Sostituirli con quelli veri prima di pubblicare.
+// Le stesse ore compaiono in chiaro nella tabella #giornata, nell'elenco
+// #cucina, nel blocco telefono e nella sezione #prenotare: aggiornare anche
+// quelle, e togliere la nota "Orari da confermare" solo quando sono vere.
+// Ore come numeri decimali, fuso di Roma: 12.5 vuol dire 12:30.
+// ---------------------------------------------------------------------------
+var GIORNATA = {
+  fuso: 'Europe/Rome',
+  ragu:     { inizio: 7,    fine: 22.5 },
+  sfoglia:  { inizio: 10,   fine: 12 },
+  servizi:  [{ inizio: 12.5, fine: 14.5 }, { inizio: 19.5, fine: 22.5 }],
+  telefono: [{ inizio: 10,   fine: 12 },   { inizio: 17,   fine: 19 }]
+};
+
+(function () {
+  var G = GIORNATA;
+  var PAROLE = ['zero', 'una', 'due', 'tre', 'quattro', 'cinque', 'sei', 'sette', 'otto', 'nove', 'dieci', 'undici', 'dodici', 'tredici', 'quattordici', 'quindici', 'sedici'];
+  var fmtOra, fmtData, fmtIso;
+  try {
+    fmtOra = new Intl.DateTimeFormat('it-IT', { timeZone: G.fuso, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+    fmtData = new Intl.DateTimeFormat('it-IT', { timeZone: G.fuso, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    fmtIso = new Intl.DateTimeFormat('en-CA', { timeZone: G.fuso, year: 'numeric', month: '2-digit', day: '2-digit' });
+  } catch (e) { return; }
+
+  var el = {
+    clock: document.getElementById('clock'),
+    data: document.getElementById('data'),
+    phone: document.getElementById('phone'),
+    state: document.getElementById('phone-state'),
+    day: document.getElementById('day'),
+    now: document.getElementById('now'),
+    nowTime: document.getElementById('now-time'),
+    firma: document.getElementById('firma'),
+    rows: Array.prototype.slice.call(document.querySelectorAll('#giornata tbody tr')),
+    dishes: Array.prototype.slice.call(document.querySelectorAll('#cucina .dish[data-s]'))
+  };
+  if (!el.clock || !el.day) return;
+
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+  function ora(n) { var h = Math.floor(n), m = Math.round((n - h) * 60); return m ? h + ':' + pad(m) : String(h); }
+  function dentro(t, w) { return t >= w.inizio && t < w.fine; }
+  function primo(list, fn) { for (var i = 0; i < list.length; i++) { if (fn(list[i])) return list[i]; } return null; }
+
+  function adesso() {
+    var d = new Date(), h = 0, m = 0;
+    fmtOra.formatToParts(d).forEach(function (p) {
+      if (p.type === 'hour') h = +p.value;
+      if (p.type === 'minute') m = +p.value;
+    });
+    if (h === 24) h = 0;
+    return { t: h + m / 60, hhmm: pad(h) + ':' + pad(m), d: d };
+  }
+
+  // each clause is {t: text, opt: true when it may be dropped under 48rem (06's three-line cap)}
+  function frase(t, hhmm) {
+    var s = [{ t: 'Sono le ' + hhmm + '.' }];
+    var R = G.ragu, S = G.sfoglia;
+    if (t < R.inizio) {
+      s.push({ t: 'Il ragù va sul fuoco alle ' + ora(R.inizio) + '.' });
+    } else if (t < R.fine) {
+      var ore = Math.floor(t - R.inizio);
+      if (ore < 1) s.push({ t: 'Il ragù è appena andato sul fuoco.' });
+      else if (ore === 1) s.push({ t: 'Il ragù è sul fuoco da un\'ora.' });
+      else s.push({ t: 'Il ragù è sul fuoco da ' + (PAROLE[ore] || ore) + ' ore.' });
+    } else {
+      s.push({ t: 'Il fuoco sotto il ragù è spento e si riaccende domani alle ' + ora(R.inizio) + '.' });
+    }
+    if (dentro(t, S)) s.push({ t: 'In questo momento si tira la sfoglia.', opt: true });
+    else if (t >= R.inizio && t < S.inizio) s.push({ t: 'La sfoglia si tira alle ' + ora(S.inizio) + '.', opt: true });
+    var sala = primo(G.servizi, function (w) { return dentro(t, w); });
+    if (sala) s.push({ t: 'La sala è aperta fino alle ' + ora(sala.fine) + '.', opt: true });
+    var tel = primo(G.telefono, function (w) { return dentro(t, w); });
+    var prossimo = primo(G.telefono, function (w) { return w.inizio > t; });
+    if (tel) s.push({ t: 'Al telefono rispondiamo adesso, fino alle ' + ora(tel.fine) + '.' });
+    else if (prossimo) s.push({ t: 'Il telefono risponde dalle ' + ora(prossimo.inizio) + '.' });
+    else s.push({ t: 'Il telefono risponde domani dalle ' + ora(G.telefono[0].inizio) + '.' });
+    return { frasi: s, tel: tel, prossimo: prossimo };
+  }
+
+  function render() {
+    var a = adesso(), f = frase(a.t, a.hhmm);
+    el.clock.textContent = '';
+    f.frasi.forEach(function (c, i) {
+      if (i) el.clock.appendChild(document.createTextNode(' '));
+      var sp = document.createElement('span');
+      sp.className = c.opt ? 'cl cl-opt' : 'cl';
+      sp.textContent = c.t;
+      el.clock.appendChild(sp);
+    });
+
+    if (el.data) {
+      var tm = document.createElement('time');
+      tm.dateTime = fmtIso.format(a.d);
+      tm.textContent = fmtData.format(a.d);
+      el.data.textContent = '';
+      el.data.appendChild(tm);
+      el.data.appendChild(document.createTextNode(', Bologna'));
+    }
+
+    if (el.phone && el.state) {
+      el.phone.classList.toggle('is-open', !!f.tel);
+      if (f.tel) el.state.textContent = 'Adesso al telefono rispondiamo, fino alle ' + ora(f.tel.fine) + '.';
+      else if (f.prossimo) el.state.textContent = 'Adesso al telefono non risponde nessuno. Riprovate dalle ' + ora(f.prossimo.inizio) + '.';
+      else el.state.textContent = 'Adesso al telefono non risponde nessuno. Riprovate domani dalle ' + ora(G.telefono[0].inizio) + '.';
+    }
+
+    el.day.style.setProperty('--now', a.t);
+    el.day.style.setProperty('--hb', Math.floor(a.t));
+    el.day.classList.toggle('late', a.t > 14);
+    el.day.classList.toggle('early', a.t < 1.5);
+    el.day.classList.add('live');
+    if (el.nowTime) el.nowTime.textContent = a.hhmm;
+    if (el.now) el.now.hidden = false;
+    if (el.firma) el.firma.textContent = 'Sono le ' + a.hhmm + '.';
+
+    var hit = primo(el.rows, function (tr) { return a.t >= +tr.getAttribute('data-s') && a.t < +tr.getAttribute('data-e'); });
+    if (!hit && a.t < G.ragu.inizio) hit = el.rows[el.rows.length - 1];
+    el.rows.forEach(function (tr) {
+      var tag = tr.querySelector('.adesso');
+      if (tr === hit) {
+        tr.setAttribute('aria-current', 'true');
+        if (!tag) { tag = document.createElement('span'); tag.className = 'adesso'; tag.textContent = 'adesso'; tr.querySelector('th').appendChild(tag); }
+      } else {
+        tr.removeAttribute('aria-current');
+        if (tag) tag.parentNode.removeChild(tag);
+      }
+    });
+
+    // dishes on the fire now: the word "adesso" in red after the time mark (round 3, 10 and 03)
+    el.dishes.forEach(function (d) {
+      var on = a.t >= +d.getAttribute('data-s') && a.t < +d.getAttribute('data-e');
+      var segno = d.querySelector('.segno');
+      var tag = segno && segno.querySelector('.adesso-piatto');
+      if (on && segno && !tag) { tag = document.createElement('span'); tag.className = 'adesso-piatto'; tag.textContent = 'adesso'; segno.appendChild(tag); }
+      else if (!on && tag) tag.parentNode.removeChild(tag);
+    });
+  }
+
+  render();
+  // re-render on the minute, no animation (07's fix: nothing drifts)
+  setTimeout(function () { render(); setInterval(render, 60000); }, 60000 - (Date.now() % 60000) + 50);
+})();
+</script>
+</body>
+</html>

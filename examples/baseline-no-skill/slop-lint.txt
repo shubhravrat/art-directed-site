@@ -1,0 +1,55 @@
+slop_lint: 1 files scanned, 44 rules run, no DESIGN.md, conditions signup-or-payment=no async-data=no
+
+[RED] liquid-glass  fail  2 hits
+  examples/baseline-no-skill/index.html:33  backdrop-filter: blur(4px);
+  examples/baseline-no-skill/index.html:33  backdrop-filter: blur(4px);
+  don't: backdrop-blur panels over flat colour
+  do: Solid surfaces with a border; glass only over layered content
+
+[RED] em-dash  fail  13 hits
+  examples/baseline-no-skill/index.html:6  <title>Kuro | Izakaya Counter — Kreuzberg, Berlin</title>
+  examples/baseline-no-skill/index.html:351  …euzberg. Placeholder tagline — replace with real concept statement.</p>…
+  examples/baseline-no-skill/index.html:361  <div class="concept-art"><div class="label">Photo placeholder — counter interior</div></div>
+  examples/baseline-no-skill/index.html:367  …No dining room, no rush — just a short, deliberate menu cooked to order in front of you.</p>…
+  examples/baseline-no-skill/index.html:371  …are limited on purpose — replace with real booking policy once confirmed.…
+  … 8 more
+  don't: Em dashes in copy
+  do: Period, colon, parentheses; rewrite the sentence
+
+[YELLOW] eyebrow  fail  4 hits (threshold 2)
+  examples/baseline-no-skill/index.html:46  letter-spacing: 0.12em;
+    text-transform: uppercase;
+  examples/baseline-no-skill/index.html:158  letter-spacing: 0.12em;
+    text-transform: uppercase;
+  examples/baseline-no-skill/index.html:261  letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .addr dt { font-size: 0.75rem; letter-sp…
+  examples/baseline-no-skill/index.html:316  letter-spacing: 0.1em;
+    text-transform: uppercase;
+  don't: Uppercase letterspaced label above every heading
+  do: Delete; fix the heading
+
+[YELLOW] cream  fail  1 hit (threshold 0)
+  examples/baseline-no-skill/index.html:10  --paper: #f3ede3;
+  don't: Default warm off-white ground
+  do: Commit: true white, a real tint, or a dark ground
+
+[YELLOW] left-border  warn  1 hit (threshold 2)
+  examples/baseline-no-skill/index.html:168  border-left: 3px solid var(--accent);
+  don't: Coloured left border on every emphasised block
+  do: One real callout or quote at most
+
+[YELLOW] word-real  fail  4 hits (threshold 1)
+  examples/baseline-no-skill/index.html:351  …lder tagline — replace with real concept statement.</p>…
+  examples/baseline-no-skill/index.html:371  …urpose — replace with real booking policy once confirmed.…
+  examples/baseline-no-skill/index.html:432  …quickly. Placeholder: add real reservation link once booking system is live.</p>…
+  examples/baseline-no-skill/index.html:479  …ally sent. Replace with a real signup integration before launch.</p>…
+  don't: "Real" as an anti-claim
+  do: Name the specificity
+
+needs screenshot review (visual): uniform-section-rhythm, no-focal-point, category-generic
+
+skipped (condition): no-tos, no-privacy, no-skeleton, no-demo
+
+FAIL: 2 red, 3 yellow over threshold | WARN: 1 | waived: 0 | invalid waivers: 0

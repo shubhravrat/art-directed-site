@@ -1,0 +1,30 @@
+/* base.css: reset only. No families, no colours, no type sizes. Those live in tokens.css. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent, currentColor);
+  outline-offset: 2px;
+}
+
+/* Motion is opt-in: wrap every animation and transition in
+   @media (prefers-reduced-motion: no-preference) { ... }
+   so the reduced version is the default, per motion-interaction.md. */
+
+/* Skill placeholder convention: anything still marked [PLACEHOLDER] in DESIGN.md */
+.placeholder { outline: 1.5px dashed currentColor; outline-offset: 4px; padding: 0.5rem 0.75rem; font: inherit; }

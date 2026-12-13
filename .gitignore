@@ -1,0 +1,8 @@
+node_modules/
+assets/starter-astro/node_modules/
+assets/starter-astro/dist/
+assets/starter-astro/.astro/
+evals/runs/
+review/
+*.log
+.DS_Store

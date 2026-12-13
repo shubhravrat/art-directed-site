@@ -1,0 +1,18 @@
+[
+  { "id": "e01", "category": "restaurant", "prompt": "restaurant: family trattoria in Bologna, same kitchen since 1978, no delivery", "pair": "pair-restaurant" },
+  { "id": "e02", "category": "restaurant", "prompt": "restaurant: new izakaya in Berlin Kreuzberg opening in March, twelve seats, counter only", "pair": "pair-restaurant" },
+  { "id": "e03", "category": "developer tools", "prompt": "developer tools: CLI that diffs two database schemas, open source, one maintainer", "pair": "pair-devtools" },
+  { "id": "e04", "category": "developer tools", "prompt": "developer tools: hosted feature-flag service with a dashboard, free tier plus paid team plan", "pair": "pair-devtools" },
+  { "id": "e05", "category": "coffee", "prompt": "coffee: small-batch roaster in Leipzig, three origins at a time, subscription and wholesale", "pair": "pair-craft" },
+  { "id": "e06", "category": "craft goods", "prompt": "craft goods: one-person ceramics studio in Porto, wheel-thrown tableware, two kiln openings a year", "pair": "pair-craft" },
+  { "id": "e07", "category": "editorial", "prompt": "editorial: quarterly long-form magazine about rivers, print first, web archive of past issues", "pair": null },
+  { "id": "e08", "category": "luxury", "prompt": "luxury: bespoke shoemaker in Vienna, by appointment, waiting list", "pair": null },
+  { "id": "e09", "category": "fintech", "prompt": "fintech: payroll app for restaurants with hourly staff, needs signup and pricing", "pair": null },
+  { "id": "e10", "category": "medical", "prompt": "medical: physiotherapy practice in Essen, four therapists, online booking", "pair": null },
+  { "id": "e11", "category": "architecture", "prompt": "architecture: two-partner studio doing timber housing, wants a project index not a portfolio carousel", "pair": null },
+  { "id": "e12", "category": "kids", "prompt": "kids: forest kindergarten in Münster, parents are the audience, waitlist form", "pair": null },
+  { "id": "e13", "category": "legal", "prompt": "legal: solo immigration lawyer in Düsseldorf, German and English, fixed-fee consultations", "pair": null },
+  { "id": "e14", "category": "music", "prompt": "music: indie synth plugin studio, three products, wants a site that sounds like it looks", "pair": null },
+  { "id": "e15", "category": "science", "prompt": "science: university lab studying bat echolocation, publications list, open positions", "pair": null },
+  { "id": "e16", "category": "public service", "prompt": "public service: municipal recycling centre, opening hours and what goes where, mobile first", "pair": null }
+]

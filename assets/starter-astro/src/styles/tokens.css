@@ -1,0 +1,28 @@
+/* tokens.css
+   Filled by the design-systems architect from DESIGN.md.
+   Every value below comes from a DESIGN.md section; nothing here is a default. */
+
+:root {
+  /* Colour roles (DESIGN.md ## Colour): surface, text, primary, accent, plus derived
+     hover, active, border, muted, text-on-<role>. Output of palette.mjs --format css. */
+
+  /* Type families (DESIGN.md ## Type): --font-display, --font-body, --font-mono */
+
+  /* Type scale (type_scale.mjs): --step--2 … --step-6, --leading-tight, --leading-body,
+     --leading-loose, --measure */
+
+  /* Space scale (DESIGN.md ## Spacing and radius): --space-1 … --space-n */
+
+  /* Radius (DESIGN.md ## Spacing and radius): --radius-* */
+
+  /* Shadows (DESIGN.md ## Shadows): --shadow-* */
+
+  /* Motion (DESIGN.md ## Motion, motion-interaction.md): --dur-fast, --dur-base, --dur-slow, --dur-moment,
+     --ease-out, --ease-in, --ease-move, --ease-spring */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* dark mode is its own palette, fill from DESIGN.md or delete */
+  }
+}

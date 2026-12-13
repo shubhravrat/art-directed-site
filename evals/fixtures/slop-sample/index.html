@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ledgerly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+  body { background: #FDFBF7; color: #1a1a1a; margin: 0; font-family: Georgia, serif; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 48px 24px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+  input, button { font: inherit; padding: 8px 12px; }
+</style>
+</head>
+<body class="bg-stone-50">
+<header class="wrap">
+  <section class="hero relative">
+    <div class="absolute inset-0 blur-3xl bg-amber-200 opacity-60"></div>
+    <span class="rounded-full border border-stone-400 px-3 py-1 text-sm">New: multi-currency ledgers</span>
+    <h1>Bookkeeping for small studios</h1>
+    <p>Ledgerly keeps your invoices, receipts and bank feeds in one ledger — and closes the month for you.</p>
+    <p class="stat">99.9% uptime over the last twelve months.</p>
+  </section>
+</header>
+
+<main class="wrap">
+  <section class="grid grid-cols-3 gap-6">
+    <article><h2>Invoices</h2><p>Send, remind and reconcile from one screen.</p></article>
+    <article><h2>Receipts</h2><p>Photograph a receipt and it lands on the right line.</p></article>
+    <article><h2>Bank feeds</h2><p>Connects to 40 German banks over FinTS.</p></article>
+  </section>
+
+  <section class="grid grid-cols-3 gap-6" data-aos="fade-up">
+    <article><h2>VAT</h2><p>Monthly or quarterly Umsatzsteuervoranmeldung, prefilled.</p></article>
+    <article><h2>Exports</h2><p>DATEV and CSV exports your accountant will accept.</p></article>
+    <article><h2>Archive</h2><p>Ten years of GoBD-compliant storage.</p></article>
+  </section>
+
+  <section class="panel backdrop-blur bg-stone-100/40 p-8">
+    <h2>Start a trial</h2>
+    <form action="/signup" method="post">
+      <label for="email">Work email</label>
+      <input id="email" name="email" type="email" required>
+      <button type="submit">Create account</button>
+    </form>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>© 2026 Ledgerly GmbH. Works on the open Internet.</p>
+</footer>
+</body>
+</html>

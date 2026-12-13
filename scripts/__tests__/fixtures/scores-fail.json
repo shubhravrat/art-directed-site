@@ -1,0 +1,7 @@
+{ "round": 1, "reviews": [
+  { "director": "01-swiss-modernist", "score": 8, "reason": "ok", "fix": "Tighten the hero grid gutters", "veto": null },
+  { "director": "06-typographer", "score": 6, "reason": "loose", "fix": "Tighten the hero grid and fix the leading", "veto": null },
+  { "director": "09-experience-director", "score": 7, "reason": "fine", "fix": "Make the nav sticky on mobile", "veto": null },
+  { "director": "10-contrarian-critic", "score": 9, "reason": "sharp", "fix": "Sticky nav for mobile widths", "veto": "the hero copy is a lie" }
+],
+  "tests": { "concept": "pass: one rule under everything", "swap": "fail", "category": "pass" } }

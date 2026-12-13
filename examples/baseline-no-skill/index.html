@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuro | Izakaya Counter — Kreuzberg, Berlin</title>
+<style>
+  :root {
+    --ink: #1c1a18;
+    --paper: #f3ede3;
+    --paper-dark: #e8e0d2;
+    --accent: #b3402c;
+    --accent-dark: #8a2f1e;
+    --line: #d8cfbd;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    line-height: 1.5;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  header.site {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(243,237,227,0.92);
+    backdrop-filter: blur(4px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    max-width: 1040px;
+    margin: 0 auto;
+  }
+  .wordmark {
+    font-size: 1.3rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .wordmark span { color: var(--accent); }
+  nav.links { display: flex; gap: 28px; }
+  nav.links a {
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+  }
+  nav.links a:hover { border-bottom-color: var(--accent); }
+
+  .hero {
+    padding: 110px 24px 90px;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+    background:
+      radial-gradient(circle at 20% 20%, rgba(179,64,44,0.06), transparent 55%),
+      var(--paper);
+  }
+  .hero .kicker {
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    color: var(--accent-dark);
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-size: clamp(2.6rem, 6vw, 4.4rem);
+    margin: 0 0 20px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .hero p.lede {
+    max-width: 540px;
+    margin: 0 auto 36px;
+    font-size: 1.15rem;
+    color: #4a4540;
+  }
+  .hero .facts {
+    display: flex;
+    justify-content: center;
+    gap: 36px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #6b6459;
+  }
+  .hero .facts strong {
+    display: block;
+    font-size: 1.1rem;
+    color: var(--ink);
+    text-transform: none;
+    letter-spacing: 0;
+    font-family: Georgia, serif;
+    margin-top: 2px;
+  }
+
+  section { padding: 80px 24px; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: none; }
+  .section-head {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .section-head .kicker {
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    color: var(--accent-dark);
+    display: block;
+    margin-bottom: 10px;
+  }
+  .section-head h2 {
+    font-size: 2.1rem;
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .concept {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .concept-art {
+    aspect-ratio: 4/5;
+    background: linear-gradient(160deg, #2a2521, #171412);
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+  }
+  .concept-art::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(90deg, rgba(243,237,227,0.05) 0 1px, transparent 1px 48px);
+  }
+  .concept-art .label {
+    position: absolute;
+    bottom: 18px;
+    left: 18px;
+    color: var(--paper);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+  .concept-text p { color: #4a4540; font-size: 1.02rem; }
+  .concept-text p + p { margin-top: 18px; }
+
+  .counter-note {
+    margin-top: 28px;
+    padding: 20px 22px;
+    border-left: 3px solid var(--accent);
+    background: var(--paper-dark);
+    font-size: 0.92rem;
+  }
+  .counter-note strong { display: block; margin-bottom: 4px; }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px 60px;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .menu-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px dotted var(--line);
+  }
+  .menu-item .name { font-weight: 600; }
+  .menu-item .desc { display: block; font-size: 0.85rem; color: #6b6459; font-weight: 400; margin-top: 2px; }
+  .menu-item .price { white-space: nowrap; color: var(--accent-dark); font-weight: 600; }
+  .menu-note {
+    text-align: center;
+    margin-top: 32px;
+    font-size: 0.85rem;
+    color: #6b6459;
+    font-style: italic;
+  }
+
+  .seating {
+    text-align: center;
+  }
+  .seat-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 36px 0 28px;
+    flex-wrap: wrap;
+  }
+  .seat {
+    width: 34px;
+    height: 34px;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    background: var(--paper-dark);
+  }
+  .seating p { max-width: 520px; margin: 0 auto; color: #4a4540; }
+
+  .opening {
+    text-align: center;
+  }
+  .opening .date-badge {
+    display: inline-block;
+    border: 2px solid var(--ink);
+    padding: 18px 40px;
+    margin-bottom: 28px;
+    font-size: 1.3rem;
+    letter-spacing: 0.05em;
+  }
+  .hours-table {
+    max-width: 420px;
+    margin: 0 auto;
+    border-collapse: collapse;
+    width: 100%;
+  }
+  .hours-table td {
+    padding: 10px 4px;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.95rem;
+  }
+  .hours-table td:last-child { text-align: right; color: #6b6459; }
+
+  .location {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .map-placeholder {
+    aspect-ratio: 1/1;
+    background: var(--paper-dark);
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9c9284;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .addr dt { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-dark); margin-top: 20px; }
+  .addr dt:first-child { margin-top: 0; }
+  .addr dd { margin: 4px 0 0; font-size: 1.05rem; }
+
+  .notify {
+    text-align: center;
+    background: var(--ink);
+    color: var(--paper);
+    border-bottom: none;
+  }
+  .notify .section-head h2 { color: var(--paper); }
+  .notify .section-head .kicker { color: #d98a78; }
+  .notify form {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+  .notify input[type="email"] {
+    flex: 1;
+    padding: 14px 16px;
+    border: 1px solid #4a4540;
+    background: #28241f;
+    color: var(--paper);
+    font-family: inherit;
+    font-size: 0.95rem;
+  }
+  .notify input[type="email"]::placeholder { color: #8a8378; }
+  .notify button {
+    padding: 14px 24px;
+    background: var(--accent);
+    color: var(--paper);
+    border: 1px solid var(--accent);
+    font-family: inherit;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .notify button:hover { background: var(--accent-dark); }
+  .notify .fine { margin-top: 18px; font-size: 0.8rem; color: #a39a8c; }
+  .notify .confirm { display: none; margin-top: 20px; font-size: 0.95rem; color: #e8c9bd; }
+
+  footer {
+    padding: 48px 24px 36px;
+    text-align: center;
+    font-size: 0.82rem;
+    color: #6b6459;
+  }
+  footer .foot-wordmark {
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  footer .socials {
+    margin-top: 10px;
+  }
+  footer .socials a { margin: 0 8px; text-decoration: none; border-bottom: 1px solid var(--line); }
+
+  @media (max-width: 760px) {
+    .concept, .location { grid-template-columns: 1fr; }
+    .menu-grid { grid-template-columns: 1fr; }
+    nav.links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a href="#top" class="wordmark">Kuro<span>.</span></a>
+    <nav class="links">
+      <a href="#concept">Concept</a>
+      <a href="#menu">Menu</a>
+      <a href="#counter">The Counter</a>
+      <a href="#opening">Opening</a>
+      <a href="#location">Find Us</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="kicker">Izakaya &middot; Kreuzberg, Berlin</div>
+  <h1>Kuro</h1>
+  <p class="lede">A twelve-seat counter serving skewers, small plates, and cold sake, opening this March in the heart of Kreuzberg. Placeholder tagline — replace with real concept statement.</p>
+  <div class="facts">
+    <div>Seats<strong>12, counter only</strong></div>
+    <div>Opening<strong>March 2027</strong></div>
+    <div>Neighborhood<strong>Kreuzberg, Berlin</strong></div>
+  </div>
+</section>
+
+<section id="concept">
+  <div class="wrap concept">
+    <div class="concept-art"><div class="label">Photo placeholder — counter interior</div></div>
+    <div class="concept-text">
+      <div class="section-head" style="text-align:left; margin-bottom:24px;">
+        <span class="kicker">The Idea</span>
+        <h2>Fire, smoke, and twelve seats</h2>
+      </div>
+      <p>Placeholder copy: Kuro is built around a single open counter, where every plate is handed to you directly from the grill. No dining room, no rush — just a short, deliberate menu cooked to order in front of you.</p>
+      <p>Placeholder copy: Inspired by the standing-room yakitori bars of back-alley Tokyo, reinterpreted for a Kreuzberg storefront. Charcoal, skewers, and a short sake list are the whole story.</p>
+      <div class="counter-note">
+        <strong>Counter-only, by design</strong>
+        With only twelve seats, there is no corner of the room you can't see the cooks working from. Reservations are limited on purpose — replace with real booking policy once confirmed.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Sample Menu</span>
+      <h2>Off the grill</h2>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="name">Negi-ma<span class="desc">Chicken thigh, leek, tare</span></div>
+        <div class="price">€4</div>
+      </div>
+      <div class="menu-item">
+        <div class="name">Tsukune<span class="desc">Chicken meatball, egg yolk</span></div>
+        <div class="price">€4.5</div>
+      </div>
+      <div class="menu-item">
+        <div class="name">Buta Bara<span class="desc">Pork belly, shichimi</span></div>
+        <div class="price">€4.5</div>
+      </div>
+      <div class="menu-item">
+        <div class="name">Shiitake<span class="desc">Grilled mushroom, yuzu salt</span></div>
+        <div class="price">€3.5</div>
+      </div>
+      <div class="menu-item">
+        <div class="name">Onigiri<span class="desc">Charcoal-grilled rice ball</span></div>
+        <div class="price">€3</div>
+      </div>
+      <div class="menu-item">
+        <div class="name">Edamame<span class="desc">Sea salt</span></div>
+        <div class="price">€3</div>
+      </div>
+      <div class="menu-item">
+        <div class="name">Karaage<span class="desc">Fried chicken, lemon</span></div>
+        <div class="price">€6</div>
+      </div>
+      <div class="menu-item">
+        <div class="name">House Sake<span class="desc">Junmai, 90ml</span></div>
+        <div class="price">€5</div>
+      </div>
+    </div>
+    <p class="menu-note">Placeholder menu — final dishes and prices to be confirmed closer to opening.</p>
+  </div>
+</section>
+
+<section id="counter" class="seating">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">The Room</span>
+      <h2>Twelve seats, one counter</h2>
+    </div>
+    <div class="seat-row">
+      <div class="seat">1</div><div class="seat">2</div><div class="seat">3</div><div class="seat">4</div>
+      <div class="seat">5</div><div class="seat">6</div><div class="seat">7</div><div class="seat">8</div>
+      <div class="seat">9</div><div class="seat">10</div><div class="seat">11</div><div class="seat">12</div>
+    </div>
+    <p>There is no table seating at Kuro. Every seat faces the grill. We recommend booking ahead — walk-ins are welcome when seats are free, but with only twelve stools, they go quickly. Placeholder: add real reservation link once booking system is live.</p>
+  </div>
+</section>
+
+<section id="opening" class="opening">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Opening</span>
+      <h2>Doors open March 2027</h2>
+    </div>
+    <div class="date-badge">March 2027 — exact date to be announced</div>
+    <table class="hours-table">
+      <tr><td>Tuesday – Thursday</td><td>18:00 – 23:00</td></tr>
+      <tr><td>Friday – Saturday</td><td>18:00 – 00:00</td></tr>
+      <tr><td>Sunday – Monday</td><td>Closed</td></tr>
+    </table>
+    <p class="menu-note">Placeholder hours — to be confirmed before opening.</p>
+  </div>
+</section>
+
+<section id="location">
+  <div class="wrap location">
+    <div class="map-placeholder">Map placeholder</div>
+    <dl class="addr">
+      <dt>Address</dt>
+      <dd>Placeholder Straße 00, 10999 Berlin-Kreuzberg</dd>
+      <dt>Nearest station</dt>
+      <dd>U-Bahn placeholder (e.g. Görlitzer Bahnhof)</dd>
+      <dt>Reservations</dt>
+      <dd>reservations@kuro-berlin.example &middot; Placeholder phone number</dd>
+      <dt>Follow for the opening date</dt>
+      <dd>@kuro.berlin on Instagram — placeholder handle</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="notify">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Stay In The Loop</span>
+      <h2>Get notified when we open</h2>
+    </div>
+    <form id="notify-form" onsubmit="return handleNotify(event)">
+      <input type="email" id="notify-email" placeholder="you@example.com" required>
+      <button type="submit">Notify Me</button>
+    </form>
+    <div class="confirm" id="notify-confirm">Thanks — we'll email you before opening night.</div>
+    <p class="fine">Placeholder form — no email is actually sent. Replace with a real signup integration before launch.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-wordmark">Kuro</div>
+  <div>Counter-only izakaya &middot; Kreuzberg, Berlin &middot; Opening March 2027</div>
+  <div class="socials">
+    <a href="#">Instagram</a>
+    <a href="#">Google Maps</a>
+    <a href="#">Contact</a>
+  </div>
+  <div style="margin-top:18px; color:#9c9284;">&copy; 2027 Kuro. Placeholder footer text — all details subject to change before opening.</div>
+</footer>
+
+<script>
+  function handleNotify(e) {
+    e.preventDefault();
+    var email = document.getElementById('notify-email').value;
+    var confirm = document.getElementById('notify-confirm');
+    var form = document.getElementById('notify-form');
+    if (email) {
+      form.style.display = 'none';
+      confirm.style.display = 'block';
+    }
+    return false;
+  }
+</script>
+
+</body>
+</html>
